@@ -63,3 +63,14 @@ python3 scripts/export-data.py --book-root /path/to/book
 
 Website: https://kanchan999.github.io/benchmark-functions-book/
 Repository: https://github.com/kanchan999/benchmark-functions-book
+
+Publication — verified 4 December 2026
+Deployed source: 9f3f54d1fc9f08d481f31c7a0de3ce2794d2d2d5
+Successful workflow: https://github.com/kanchan999/benchmark-functions-book/actions/runs/47190495469
+All 275 public URLs returned HTTP 200 and passed content checks: homepage,
+68 function pages, legacy Sphere URL, 68 Python files, 68 plot datasets,
+68 feature records and the verification manifest. All 205 downloadable data
+and Python artifacts match the local build byte for byte. Live Chrome checks
+confirmed the 68-function catalog, search, Branin's three optimum markers,
+contour switching, Quartic expectation notes and a completed Python download.
+No browser errors were captured. The local preview server was stopped.
