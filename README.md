@@ -1,6 +1,6 @@
 # Benchmark Functions companion
 
-A static companion for exploring benchmark landscapes, inspecting saved features, and downloading executable Python definitions. The initial catalog contains eight benchmark instances. Astro builds the pages; React and Plotly provide the interactive views. The site can run from ordinary static hosting. It does not distribute the unpublished book or its full manuscript.
+A static companion for exploring benchmark landscapes, inspecting saved features, and downloading executable Python definitions. Companion v0.2 contains all 68 verified benchmark instances from Chapters 5–7: 25 from Chapter 5, 41 from Chapter 6, and two from Chapter 7. Astro builds the pages; React and Plotly provide the interactive views. The site can run from ordinary static hosting. It does not distribute the unpublished book or its full manuscript.
 
 Website: [Benchmark Explorer](https://kanchan999.github.io/benchmark-functions-book/).
 
@@ -91,6 +91,10 @@ Feature values come from saved measurements under a stated sampling protocol. Th
 
 The parent verification archive records 1024-point scrambled Sobol designs for seeds 0–19, normalized decision coordinates for ELA, original objective values, and a separate raw-domain distance convention for known-optimum FDC. Native dimensions and exceptions are recorded per function. Quartic-with-Noise fingerprints describe the expected objective. See the site's method notes and the exported provenance for the exact displayed records.
 
+The collection includes 62 two-dimensional instances and six higher-dimensional instances. Higher-dimensional views hold the remaining coordinates fixed and label those values. All supplied finite reference optima can be marked. Continuous optimum sets and unknown targets are described separately. Helical Valley leaves the excluded axis and angle branch cut unconnected. Quartic-with-Noise plots the expected objective; its Python download also provides random observations with an explicit generator.
+
+The homepage searches all 68 entries and filters by chapter, dimension, and landscape category. It initially shows 12 cards, with a button to reveal more. Without JavaScript, all function links remain available.
+
 ## Python downloads and reproducibility
 
 Python downloads are executable benchmark definitions, separate from the browser interface. Install Python 3 and NumPy to use the exported numerical functions:
@@ -104,10 +108,10 @@ On Windows, the virtual-environment interpreter is `.venv\Scripts\python.exe`. E
 
 The scientific source of record is the parent book workspace's `verification/` directory. Its benchmark registries, saved per-seed JSON results, protocols, and hashes precede the website export. The standalone site contains generated public artifacts so ordinary site builds do not need the private manuscript or the full scientific runtime.
 
-The exporter is `scripts/export-data.py`. It reads the sibling `verification/` directory from the parent book workspace. It copies the canonical evaluator and its helper definitions into each standalone Python download. It also checks downloaded-code parity, grid values, and the hashes attached to saved feature results. To regenerate the public artifacts from the parent workspace root, using an environment with NumPy and Matplotlib:
+The exporter is `scripts/export-data.py`. It finds the parent book workspace’s `verification/` directory automatically. Use `--book-root` to specify a book directory, a verification directory, or its ZIP archive. It copies the canonical evaluator and its helper definitions into each standalone Python download. It also checks downloaded-code parity, grid values, and the hashes attached to saved feature results. To regenerate the public artifacts from this repository, use an environment with NumPy and Matplotlib:
 
 ```sh
-python3 website/scripts/export-data.py
+python3 scripts/export-data.py --book-root /path/to/book
 ```
 
 Its outputs are:
@@ -119,7 +123,7 @@ Its outputs are:
 - `public/images/{id}.svg` and `.png`: static landscape previews.
 - `src/data/generated.json`: catalog metadata and saved feature summaries with their protocols.
 
-A standalone website checkout can build from these committed outputs. Regeneration requires the parent verification archive in its original directory layout; it is not part of the ordinary website build.
+A standalone website checkout can build from these committed outputs. Regeneration requires the parent verification directory or archive; it is not part of the ordinary website build.
 
 To reproduce the scientific calculations in that parent workspace, use `verification/README.txt`, its pinned environment, `recompute.py`, `recompute_ch7.py`, and the independent tests. Re-export the site data after intentional scientific changes. Do not edit a displayed number independently of its saved source record. Preserve missing-value reasons and provenance when updating the export.
 

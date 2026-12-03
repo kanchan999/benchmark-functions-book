@@ -1,0 +1,696 @@
+{
+  "sphere": {
+    "tagline": "A quadratic reference landscape",
+    "description": "Sphere is a sum of squared coordinates. It provides a simple reference for checking an optimization implementation and interpreting landscape features.",
+    "chapter": 5,
+    "section": "5.2",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n}x_i^2",
+    "domainLatex": "\\mathbf{x}\\in[-100,100]^n,\\qquad n\\geq1",
+    "properties": [
+      "Strongly convex",
+      "Separable",
+      "Smooth",
+      "Unique global minimum"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin.",
+    "insightTitle": "A baseline for interpretation",
+    "insight": "The Hessian is 2I, so its condition number is one. A quadratic model represents the objective exactly. Correlation between objective value and distance need not be one: the objective is squared distance.",
+    "exercise": "Derive the gradient and Hessian. Show that a gradient step of size 1/2 reaches the origin in one exact-arithmetic update.",
+    "technicalNote": "The book's fingerprint uses two dimensions and the stated full domain. Success on this baseline does not establish performance on other landscapes.",
+    "references": [
+      {
+        "label": "Boyd and Vandenberghe: Convex Optimization",
+        "url": "https://web.stanford.edu/~boyd/cvxbook/"
+      }
+    ],
+    "categories": [
+      "smooth",
+      "convex",
+      "separable"
+    ]
+  },
+  "axis_parallel_ellipse": {
+    "tagline": "A quadratic with unequal coordinate scales",
+    "description": "Axis-Parallel Ellipse weights each squared coordinate by the inverse of its index. Its contours remain aligned with the coordinate axes.",
+    "chapter": 5,
+    "section": "5.3.1",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n}\\frac{x_i^2}{i}",
+    "domainLatex": "\\mathbf{x}\\in[-500,500]^n,\\qquad n\\geq1",
+    "properties": [
+      "Strongly convex",
+      "Separable",
+      "Smooth",
+      "Axis-aligned contours"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin.",
+    "insightTitle": "Weighting changes curvature",
+    "insight": "The Hessian has diagonal entries 2/i. Its condition number is n. For this diagonal quadratic, the ratio of fitted quadratic coefficients agrees with the analytic condition number. That agreement does not extend to general coupled functions.",
+    "exercise": "Derive the Hessian. Compare the level sets with Sphere and Sum of Squares at the same dimension.",
+    "technicalNote": "This entry uses inverse-index weights, not a rotated ellipsoid. The registry uses n = 2 on [−500, 500]². Keep bounds fixed when comparing sampling statistics.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "convex",
+      "separable"
+    ]
+  },
+  "cubic_sum": {
+    "tagline": "A monotone objective with a corner solution",
+    "description": "Cubic Sum adds the cubes of the coordinates. The finite box determines its optimum; the unconstrained objective is unbounded below.",
+    "chapter": 5,
+    "section": "5.3.2",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n}x_i^3",
+    "domainLatex": "\\mathbf{x}\\in[-10,10]^n,\\qquad n\\geq1",
+    "properties": [
+      "Separable",
+      "Smooth",
+      "Strictly increasing in each coordinate",
+      "Boundary optimum"
+    ],
+    "optimumText": "The unique constrained minimum is −1000n at (−10, …, −10). For the two-dimensional entry, the minimum is −2000 at (−10, −10).",
+    "insightTitle": "Bounds are part of the problem",
+    "insight": "Each coordinate is strictly increasing even though its derivative vanishes at zero. A stationary point therefore need not be a minimum. The lower corner is a solution because of the stated bounds.",
+    "exercise": "Evaluate the gradient at the origin. Explain why this stationary point is not a local minimum. Then identify the minimizer if the lower bound changes.",
+    "technicalNote": "This is the book’s bounded Cubic Sum illustration, not the cubic Leon valley or another benchmark named Cube. The corner must be included in a plot or sampling check.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "separable"
+    ]
+  },
+  "powell_sum": {
+    "tagline": "Different powers create different local scales",
+    "description": "Powell Sum assigns a different absolute power to each coordinate. The higher powers produce flatter profiles close to the minimum.",
+    "chapter": 5,
+    "section": "5.3.3",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n}|x_i|^{i+1}",
+    "domainLatex": "\\mathbf{x}\\in[-1,1]^n,\\qquad n\\geq1",
+    "properties": [
+      "Convex",
+      "Separable",
+      "Twice continuously differentiable",
+      "Singular optimum Hessian for n ≥ 2"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin.",
+    "insightTitle": "A broad fit can miss local flatness",
+    "insight": "At n = 2, the objective is x₁² + |x₂|³. Its Hessian at the origin is diag(2, 0). A good global quadratic fit cannot remove this singular local curvature.",
+    "exercise": "Derive the first two derivatives of |t|³. Compare its behavior near zero with t², and explain why the third derivative fails there.",
+    "technicalNote": "For n ≥ 2, the function is C² but not C³ at relevant coordinate zeros. The smooth category refers to its continuous first and second derivatives, not infinite differentiability. The registry uses n = 2.",
+    "references": [],
+    "categories": [
+      "convex",
+      "separable"
+    ]
+  },
+  "schumer_steiglitz": {
+    "tagline": "A separable quartic with a flat floor",
+    "description": "Schumer–Steiglitz sums fourth powers. It has a unique minimum, but its curvature vanishes as the coordinates approach zero.",
+    "chapter": 5,
+    "section": "5.3.4",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n}x_i^4",
+    "domainLatex": "\\mathbf{x}\\in[-100,100]^n,\\qquad n\\geq1",
+    "properties": [
+      "Convex",
+      "Separable",
+      "Smooth",
+      "Zero Hessian at the optimum"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin.",
+    "insightTitle": "Convexity does not guarantee strong local curvature",
+    "insight": "The Hessian is diagonal with entries 12xᵢ². It is zero at the minimum, so the function is not strongly convex in a neighborhood of zero. Its quartic contours also differ from Sphere’s circular contours.",
+    "exercise": "For one nonzero coordinate, derive the Newton update. Show that the coordinate error contracts by 2/3, rather than quadratically.",
+    "technicalNote": "The registry uses two dimensions. A quadratic surrogate can approximate the broad trend but cannot represent the quartic polynomial exactly. A finite Hessian condition number is not defined at the zero Hessian.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "convex",
+      "separable"
+    ]
+  },
+  "sum_of_squares": {
+    "tagline": "A weighted quadratic reference",
+    "description": "Sum of Squares multiplies each squared coordinate by its index. It provides a simple example of unequal curvature without variable coupling.",
+    "chapter": 5,
+    "section": "5.3.5",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n}i\\,x_i^2",
+    "domainLatex": "\\mathbf{x}\\in[-10,10]^n,\\qquad n\\geq1",
+    "properties": [
+      "Strongly convex",
+      "Separable",
+      "Smooth",
+      "Diagonal Hessian"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin.",
+    "insightTitle": "Conditioning can change without coupling",
+    "insight": "The Hessian has diagonal entries 2i, so its condition number is n. Increasing the dimension increases this curvature ratio while preserving additive separability.",
+    "exercise": "Compare the Hessian eigenvalues with those of Axis-Parallel Ellipse. Explain why both condition numbers equal n despite their different coordinate weights.",
+    "technicalNote": "The registry uses n = 2. The index begins at one. The simple quadratic surrogate is exact for this function; its coefficient ratio has an analytic interpretation only under the stated coordinate scaling.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "convex",
+      "separable"
+    ]
+  },
+  "brown": {
+    "tagline": "Coordinates enter both bases and exponents",
+    "description": "Brown couples neighboring coordinates through variable powers. On its asymmetric box, large values near the high corner can dominate the display.",
+    "chapter": 5,
+    "section": "5.4.1",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n-1}\\left[(x_i^2)^{x_{i+1}^2+1}+(x_{i+1}^2)^{x_i^2+1}\\right]",
+    "domainLatex": "\\mathbf{x}\\in[-1,4]^n,\\qquad n\\geq2",
+    "properties": [
+      "Non-separable",
+      "Nonnegative",
+      "Unique global minimum",
+      "Regularity needs qualification"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin. Each summand is nonnegative.",
+    "insightTitle": "The range can dominate the fingerprint",
+    "insight": "Extreme corner values can strongly affect least-squares fits, moments and Pearson correlations. A low polynomial fit does not prove multiple minima. Inspect both the objective range and a local window.",
+    "exercise": "Fix one coordinate at a noninteger value. Write the resulting power of the other coordinate and examine its regularity at zero.",
+    "technicalNote": "The formula is smooth away from coordinate zero sets. Noninteger powers prevent a general C∞ claim on the full domain. A unique global minimum alone does not establish unimodality. The registry uses n = 2.",
+    "references": [],
+    "categories": [
+      "coupled"
+    ]
+  },
+  "chung_reynolds": {
+    "tagline": "Sphere’s ordering with quartic curvature",
+    "description": "Chung Reynolds is the square of the Sphere objective. It preserves radial level sets and point rankings while changing objective values and curvature.",
+    "chapter": 5,
+    "section": "5.4.2",
+    "formula": "f(\\mathbf{x})=\\left(\\sum_{i=1}^{n}x_i^2\\right)^2",
+    "domainLatex": "\\mathbf{x}\\in[-100,100]^n,\\qquad n\\geq1",
+    "properties": [
+      "Convex",
+      "Smooth",
+      "Radially symmetric",
+      "Non-separable for n ≥ 2"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin.",
+    "insightTitle": "Rank agreement does not imply feature agreement",
+    "insight": "Sphere and Chung Reynolds rank identical points in the same order. Rank-based dispersion therefore agrees on a shared sample. Regression fits and Pearson fitness–distance correlation can differ because they use the objective values.",
+    "exercise": "Expand the two-dimensional formula. Identify its cross term, then compare its Hessian at the origin with Sphere’s Hessian.",
+    "technicalNote": "This is a monotone transformation of a separable function, but it is not additively separable at n ≥ 2. Its Hessian vanishes at zero. The registry and plotted landscape use n = 2.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "convex",
+      "coupled"
+    ]
+  },
+  "dixon_price": {
+    "tagline": "Two zero-residual solutions",
+    "description": "Dixon–Price couples adjacent coordinates through squared residuals. The final coordinate can change sign at a global solution, giving two distinct minima.",
+    "chapter": 5,
+    "section": "5.4.3",
+    "formula": "f(\\mathbf{x})=(x_1-1)^2+\\sum_{i=2}^{n}i\\left(2x_i^2-x_{i-1}\\right)^2",
+    "domainLatex": "\\mathbf{x}\\in[-10,10]^n,\\qquad n\\geq2",
+    "properties": [
+      "Smooth",
+      "Non-separable",
+      "Two global minima",
+      "Classification counterexample"
+    ],
+    "optimumText": "At n = 2, the complete global optimum set is {(1, 1/√2), (1, −1/√2)}, with f = 0 at both points.",
+    "insightTitle": "Use the whole target set",
+    "insight": "Distance to only one optimum can penalize a point approaching the other. Fitness–distance correlation for this entry uses the nearer supplied optimum. Neither a global fit nor a compact best-value sample proves a single basin.",
+    "exercise": "Set both residuals to zero at n = 2 and derive the two solutions. Compare distance to the positive solution with distance to the complete pair.",
+    "technicalNote": "The registry uses n = 2. For n ≥ 2, zero residuals determine positive coordinates up to the penultimate one, while the last has two signs. The chapter placement does not assert a single minimum.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "coupled"
+    ]
+  },
+  "perm": {
+    "tagline": "Two nearby optima in the stated variant",
+    "description": "Perm squares weighted sums of powers. The coefficient convention and parameter are essential parts of its definition.",
+    "chapter": 5,
+    "section": "5.4.4",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n}\\left[\\sum_{j=1}^{n}(j^i+\\beta)\\left(\\left(\\frac{x_j}{j}\\right)^i-1\\right)\\right]^2,\\qquad\\beta=10",
+    "domainLatex": "\\mathbf{x}\\in[-n,n]^n,\\qquad n\\geq2",
+    "properties": [
+      "Smooth",
+      "Non-separable",
+      "Two global minima at n = 2",
+      "One boundary optimum at n = 2"
+    ],
+    "optimumText": "At n = 2 and β = 10, the complete pair of global minima is (1, 2) and (1903/1639, 2794/1639). Both have f = 0.",
+    "insightTitle": "The exact variant changes the problem",
+    "insight": "Using j + β instead of jⁱ + β produces a different function. In the stated two-dimensional variant, the minima are close together and one lies on the upper boundary. A coarse grid can fail to distinguish them.",
+    "exercise": "Substitute both supplied points into the two residuals. Verify that each residual vanishes, then locate the two points within [−2, 2]².",
+    "technicalNote": "The registry uses n = 2 and β = 10. The point (1, 2, …, n) is a zero-residual solution generally; it is not a uniqueness claim. Two-dimensional FDC uses both optima, including the boundary point.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "coupled"
+    ]
+  },
+  "rosenbrock": {
+    "tagline": "A narrow curved valley",
+    "description": "Rosenbrock couples adjacent coordinates through squared residuals. In two dimensions, the valley follows a parabola toward the unique minimum.",
+    "chapter": 5,
+    "section": "5.4.5",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n-1}\\left[100(x_{i+1}-x_i^2)^2+(x_i-1)^2\\right]",
+    "domainLatex": "\\mathbf{x}\\in[-30,30]^n,\\qquad n\\geq2",
+    "properties": [
+      "Non-separable",
+      "Smooth",
+      "Curved valley",
+      "Modality depends on dimension"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at (1, …, 1). The two-dimensional function has no other local minimum.",
+    "insightTitle": "The valley needs a local view",
+    "insight": "A large decrease down a valley wall can precede slow movement along the valley. A fit over the full domain can conceal this local geometry. The cubic coupling terms also lie outside a degree-two model.",
+    "exercise": "At n = 2, compare the full domain with a small window around (1, 1). Explain which features of the valley each view reveals.",
+    "technicalNote": "The book's plot and fingerprint use n = 2. Additional local minima occur in higher-dimensional chain versions; do not transfer the two-dimensional unimodal label to every dimension.",
+    "references": [
+      {
+        "label": "Shang and Qiu (2006): A Note on the Extended Rosenbrock Function",
+        "url": "https://doi.org/10.1162/evco.2006.14.1.119"
+      }
+    ],
+    "categories": [
+      "smooth",
+      "coupled"
+    ]
+  },
+  "schwefel_12": {
+    "tagline": "A quadratic built from cumulative sums",
+    "description": "Schwefel 1.2 squares each cumulative coordinate sum. This produces a positive-definite quadratic with interactions between coordinates.",
+    "chapter": 5,
+    "section": "5.4.6",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n}\\left(\\sum_{j=1}^{i}x_j\\right)^2",
+    "domainLatex": "\\mathbf{x}\\in[-100,100]^n,\\qquad n\\geq1",
+    "properties": [
+      "Strongly convex",
+      "Smooth",
+      "Non-separable for n ≥ 2",
+      "Coupled quadratic"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin.",
+    "insightTitle": "Model terms determine whether the fit is exact",
+    "insight": "A full degree-two model includes the cross terms and represents this function exactly. An additive quadratic omits them. Its loss of fit reflects missing model terms, not multiple minima.",
+    "exercise": "Expand the n = 2 formula and derive its Hessian. Identify which terms an additive quadratic model cannot represent.",
+    "technicalNote": "The Hessian entries are Hᵢⱼ = 2[n − max(i, j) + 1]. The registry uses n = 2. A fitted axis-aligned coefficient ratio does not generally equal the condition number of a coupled Hessian.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "convex",
+      "coupled"
+    ]
+  },
+  "trid": {
+    "tagline": "A shifted quadratic with a negative minimum",
+    "description": "Trid couples adjacent coordinates in a quadratic objective. Its optimum is shifted from the origin and has a negative value.",
+    "chapter": 5,
+    "section": "5.4.7",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n}(x_i-1)^2-\\sum_{i=2}^{n}x_ix_{i-1}",
+    "domainLatex": "\\mathbf{x}\\in[-n^2,n^2]^n,\\qquad n\\geq2",
+    "properties": [
+      "Strongly convex",
+      "Smooth",
+      "Non-separable",
+      "Negative optimum value"
+    ],
+    "optimumText": "The unique minimizer has xᵢ = i(n + 1 − i), with f* = −n(n + 4)(n − 1)/6. At n = 2, it is (2, 2), with f* = −2.",
+    "insightTitle": "A zero target can misreport success",
+    "insight": "Objective error is the difference from the actual optimum value. Treating zero as the target gives the wrong error here. The positive-definite tridiagonal Hessian establishes uniqueness despite the negative minimum.",
+    "exercise": "Solve the two-dimensional stationarity equations. Compare f(x) with f(x) + 2 and explain which optimum coordinates remain unchanged.",
+    "technicalNote": "The registry uses n = 2, so its bounds are [−4, 4]². A full quadratic surrogate is exact. Changing dimension also changes the prescribed domain and reference optimum.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "convex",
+      "coupled"
+    ]
+  },
+  "zakharov": {
+    "tagline": "A strongly convex objective with quartic growth",
+    "description": "Zakharov adds the square and fourth power of a weighted coordinate sum to Sphere. The added terms couple coordinates and expand the objective range.",
+    "chapter": 5,
+    "section": "5.4.8",
+    "formula": "\\begin{aligned}f(\\mathbf{x})&=\\sum_{i=1}^{n}x_i^2+s^2+s^4,\\\\s&=\\frac12\\sum_{i=1}^{n}i\\,x_i.\\end{aligned}",
+    "domainLatex": "\\mathbf{x}\\in[-5,10]^n,\\qquad n\\geq1",
+    "properties": [
+      "Strongly convex",
+      "Smooth",
+      "Non-separable for n ≥ 2",
+      "Asymmetric domain"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin.",
+    "insightTitle": "Sampling asymmetry can create a linear trend",
+    "insight": "The formula has no linear term, but the domain is not centered at the optimum. A linear regression can therefore explain substantial sampled variation. The fitted trend describes the sample and its domain.",
+    "exercise": "Compare a sample from [−5, 10]² with a symmetric sample around the origin. Explain why the linear fit can change while the objective stays fixed.",
+    "technicalNote": "The Sphere term is strongly convex. The added square and fourth power of a linear form are convex, so they preserve a unique minimum. The registry uses n = 2 and the original asymmetric bounds.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "convex",
+      "coupled"
+    ]
+  },
+  "quartic_noise": {
+    "tagline": "A deterministic expectation and noisy observations",
+    "description": "This benchmark adds fresh centered uniform noise to a weighted quartic. The plotted surface and fingerprint describe the expected objective, not one sampled noise field.",
+    "chapter": 5,
+    "section": "5.5.1",
+    "formula": "\\begin{aligned}g(\\mathbf{x})&=\\sum_{i=1}^{n}i\\,x_i^4,\\\\F(\\mathbf{x},\\omega)&=g(\\mathbf{x})+U(\\omega),\\\\U&\\sim\\operatorname{Unif}[-0.5,0.5),\\qquad\\mathbb{E}[F]=g.\\end{aligned}",
+    "domainLatex": "\\mathbf{x}\\in[-1.28,1.28]^n,\\qquad n\\geq1",
+    "properties": [
+      "Convex expectation",
+      "Separable expectation",
+      "Smooth expectation",
+      "Independent observation noise"
+    ],
+    "optimumText": "The expected objective has unique minimum g = 0 at the origin. A single noisy observation may be negative.",
+    "insightTitle": "A fingerprint of the mean does not measure noise handling",
+    "insight": "The deterministic features describe the weighted quartic. Assessing an optimizer under noise requires a separate experiment with repeated evaluations and a stated total budget. The smallest noisy observation is not an estimate of the expected optimum.",
+    "exercise": "At the origin, draw repeated independent observations. Compare batch means at several replication counts and include every observation in the evaluation budget.",
+    "technicalNote": "The canonical code separates quartic_expectation from quartic_noise_sample, which requires a random-number generator. Use the stochastic evaluator in the download for observations. This centered law differs from adding uniform noise on [0, 1).",
+    "references": [],
+    "categories": [
+      "smooth",
+      "convex",
+      "separable",
+      "expectation"
+    ]
+  },
+  "schwefel_221": {
+    "tagline": "A maximum norm with ridges",
+    "description": "Schwefel 2.21 returns the largest absolute coordinate. Its level sets are axis-aligned boxes, rather than the spheres produced by a sum of squares.",
+    "chapter": 5,
+    "section": "5.5.2",
+    "formula": "f(\\mathbf{x})=\\max_{1\\leq i\\leq n}|x_i|=\\|\\mathbf{x}\\|_\\infty",
+    "domainLatex": "\\mathbf{x}\\in[-100,100]^n,\\qquad n\\geq1",
+    "properties": [
+      "Convex",
+      "Continuous",
+      "Nonsmooth at active-coordinate ties",
+      "Not additively separable for n ≥ 2"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin.",
+    "insightTitle": "The active coordinate can change abruptly",
+    "insight": "With one nonzero absolute coordinate strictly largest, the function is locally differentiable. Ties between active coordinates create ridges. A quadratic fit can summarize the broad shape without detecting these changes in derivative.",
+    "exercise": "Compare directional derivatives at (1, 0) and (1, 1). Explain why the maximum operation creates a ridge at the second point.",
+    "technicalNote": "The maximum is not an additive sum, although the minimizer is easy to identify coordinate by coordinate. Ordinary smooth Hessian theory does not apply at the ridges. The registry uses n = 2.",
+    "references": [],
+    "categories": [
+      "nonsmooth",
+      "convex",
+      "coupled"
+    ]
+  },
+  "schwefel_222": {
+    "tagline": "An absolute-value sum with a coupled product",
+    "description": "Schwefel 2.22 adds the product of absolute coordinates to their sum. Reducing any nonzero absolute coordinate reduces the objective.",
+    "chapter": 5,
+    "section": "5.5.3",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n}|x_i|+\\prod_{i=1}^{n}|x_i|",
+    "domainLatex": "\\mathbf{x}\\in[-10,10]^n,\\qquad n\\geq2",
+    "properties": [
+      "Continuous",
+      "Nonsmooth on coordinate hyperplanes",
+      "Non-separable",
+      "Unique global minimum"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin.",
+    "insightTitle": "A quadratic interaction can miss absolute-value coupling",
+    "insight": "At n = 2, the interaction is |x₁x₂|. A signed product x₁x₂ is a different term. Adding that signed term to a quadratic surrogate need not reveal the coupling in this objective.",
+    "exercise": "Compare the objective in all four quadrants. Explain why a signed cross term changes sign while the absolute-value product does not.",
+    "technicalNote": "The product makes the stated n ≥ 2 function non-separable. Uniqueness does not imply convexity; this entry has no convexity claim. The registry uses n = 2 on [−10, 10]².",
+    "references": [],
+    "categories": [
+      "nonsmooth",
+      "coupled"
+    ]
+  },
+  "step": {
+    "tagline": "Flat cells with a whole set of solutions",
+    "description": "Step replaces each coordinate by the integer floor of that coordinate plus one half. Squaring and summing these integers produces constant values within unit-width cells.",
+    "chapter": 5,
+    "section": "5.5.4",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n}\\left\\lfloor x_i+\\frac{1}{2}\\right\\rfloor^2",
+    "domainLatex": "\\mathbf{x}\\in[-100,100]^n,\\qquad n\\geq1",
+    "properties": [
+      "Separable",
+      "Piecewise constant",
+      "Discontinuous at cell boundaries",
+      "Optimal plateau"
+    ],
+    "optimumText": "The minimum is f = 0 at every point of [−0.5, 0.5)ⁿ. Each lower boundary is included; each upper boundary is excluded.",
+    "insightTitle": "Zero local change need not mean success",
+    "insight": "Gradients vanish inside cells. Small finite differences can also vanish far from the optimal plateau. Interior points of other cells are non-strict local minima and maxima, so counting such minima gives little guidance.",
+    "exercise": "Compare values immediately below, at, and above x₁ = 0.5, with other coordinates zero. Then inspect several cells in a smaller plotting window.",
+    "technicalNote": "Use floor(x + 0.5), not a rounding routine with a different tie rule. Display cells without smoothing across their boundaries. A full-domain plot can conceal the plateaus. The book's FDC uses infimal distance to the optimal set, which is also zero on its excluded upper boundary.",
+    "references": [],
+    "categories": [
+      "nonsmooth",
+      "discontinuous",
+      "separable"
+    ]
+  },
+  "bartels_conn": {
+    "tagline": "A convex quadratic with trigonometric creases",
+    "description": "Bartels Conn combines a positive quadratic with absolute sine and cosine terms. The wide-domain view emphasizes the quadratic while hiding some local creases.",
+    "chapter": 5,
+    "section": "5.6.1",
+    "formula": "f(x_1,x_2)=|x_1^2+x_2^2+x_1x_2|+|\\sin x_1|+|\\cos x_2|",
+    "domainLatex": "(x_1,x_2)\\in[-500,500]^2",
+    "properties": [
+      "Convex",
+      "Continuous",
+      "Non-separable",
+      "Nonsmooth on trigonometric zero lines"
+    ],
+    "optimumText": "The unique global minimum is f = 1 at (0, 0).",
+    "insightTitle": "Oscillatory terms need not create multiple minima",
+    "insight": "The quadratic is strong enough to preserve convexity after adding the absolute trigonometric terms. The book proves this analytically. A smooth-looking wide-domain surface still contains nondifferentiable lines.",
+    "exercise": "Show that x₁² + x₂² + x₁x₂ is nonnegative. Locate the zero lines of the sine and cosine terms and identify where the absolute values create corners.",
+    "technicalNote": "The absolute value around the quadratic is redundant; the canonical evaluator omits only that redundant operation. The trigonometric absolute values remain. The nonzero optimum is part of the error target.",
+    "references": [],
+    "categories": [
+      "nonsmooth",
+      "convex",
+      "coupled"
+    ]
+  },
+  "booth": {
+    "tagline": "A shifted and coupled least-squares quadratic",
+    "description": "Booth sums the squares of two linear residuals. Its tilted elliptical contours are centered at a point away from the origin.",
+    "chapter": 5,
+    "section": "5.6.2",
+    "formula": "f(x_1,x_2)=(x_1+2x_2-7)^2+(2x_1+x_2-5)^2",
+    "domainLatex": "(x_1,x_2)\\in[-10,10]^2",
+    "properties": [
+      "Strongly convex",
+      "Smooth",
+      "Non-separable",
+      "Shifted optimum"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at (1, 3), where both residuals vanish.",
+    "insightTitle": "Equal diagonal coefficients can conceal anisotropy",
+    "insight": "The Hessian has equal diagonal entries but a nonzero cross term. Its eigenvalues are 2 and 18, giving condition number 9. A ratio of diagonal quadratic coefficients alone misses this directional imbalance.",
+    "exercise": "Solve the two zero-residual equations. Then derive the Hessian and its eigenvectors to identify the principal contour directions.",
+    "technicalNote": "A full degree-two model represents Booth exactly. An additive quadratic omits the cross term. This fixed two-dimensional entry retains the stated bounds and shifted target.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "convex",
+      "coupled"
+    ]
+  },
+  "eavd": {
+    "tagline": "A polynomial with distinct local minima",
+    "description": "El-Attar–Vidyasagar–Dutta is a sum of three nonlinear squared residuals. It is retained in Chapter 5 as a counterexample to a unimodal catalog label.",
+    "chapter": 5,
+    "section": "5.6.3",
+    "formula": "\\begin{aligned}f(x_1,x_2)={}&(x_1^2+x_2-10)^2\\\\&+(x_1+x_2^2-7)^2\\\\&+(x_1^2+x_2^3-1)^2.\\end{aligned}",
+    "domainLatex": "(x_1,x_2)\\in[-500,500]^2",
+    "properties": [
+      "Smooth",
+      "Non-separable",
+      "Multimodal",
+      "Numerical reference optimum"
+    ],
+    "optimumText": "The supplied reference minimum is approximately 1.71278035 at (3.40918683, −2.17143304). The coordinates and value are numerical approximations.",
+    "insightTitle": "A broad surface can hide competing basins",
+    "insight": "Large polynomial values far from the origin dominate the full-domain scale. A distinct strict local minimum lies near (−3.62314751, −2.38414547), with value about 26.97543097. Local convergence there does not reach the supplied global target.",
+    "exercise": "Evaluate both supplied points and inspect a local window containing them. Compare the result with the full-domain surface.",
+    "technicalNote": "The book records the first point as the known global minimum. The numerical registry and a finite grid do not provide a rigorous global certificate or a complete list of stationary points. Keep the positive reference value when reporting error.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "coupled"
+    ]
+  },
+  "leon": {
+    "tagline": "A cubic valley with an explicit formula",
+    "description": "This Leon variant replaces the quadratic valley residual by a cubic one. The formula defines the entry because the name is used differently across collections.",
+    "chapter": 5,
+    "section": "5.6.4",
+    "formula": "f(x_1,x_2)=100(x_2-x_1^3)^2+(1-x_1)^2",
+    "domainLatex": "(x_1,x_2)\\in[-1.2,1.2]^2",
+    "properties": [
+      "Smooth",
+      "Non-separable",
+      "Cubic valley",
+      "Unique global minimum"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at (1, 1). Both squared residuals vanish there.",
+    "insightTitle": "A quadratic surrogate cannot reproduce the cubic valley",
+    "insight": "The valley follows x₂ = x₁³. Its polynomial coupling has degree above two. Adding only x₁x₂ to a surrogate cannot represent the full objective or establish that its interactions are weak.",
+    "exercise": "Set the partial derivative with respect to x₂ to zero, then solve the remaining stationarity equation. Compare the valley with the two-dimensional Rosenbrock valley.",
+    "technicalNote": "This is the cubic Leon variant on [−1.2, 1.2]², not a differently named quadratic variant. The bounds are close to the optimum and belong to the definition used for the book’s measurements.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "coupled"
+    ]
+  },
+  "matyas": {
+    "tagline": "A narrow direction created by a cross term",
+    "description": "Matyas is a two-dimensional quadratic with equal squared-coordinate coefficients. Its cross term produces a strongly elongated basin.",
+    "chapter": 5,
+    "section": "5.6.5",
+    "formula": "f(x_1,x_2)=0.26(x_1^2+x_2^2)-0.48x_1x_2",
+    "domainLatex": "(x_1,x_2)\\in[-10,10]^2",
+    "properties": [
+      "Strongly convex",
+      "Smooth",
+      "Non-separable",
+      "Hessian condition number 25"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at (0, 0).",
+    "insightTitle": "Diagonal equality does not imply equal curvature",
+    "insight": "The Hessian eigenvalues are 0.04 and 1. The shallow direction lies along x₁ = x₂. Equal axis-aligned coefficients therefore coexist with a condition number of 25.",
+    "exercise": "Evaluate the objective along x₁ = x₂ and x₁ = −x₂. Use these expressions to explain the different contour scales.",
+    "technicalNote": "The full quadratic surrogate is exact. The additive quadratic misses the cross term and cannot recover the directional geometry from its diagonal coefficient ratio alone.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "convex",
+      "coupled"
+    ]
+  },
+  "powell_singular": {
+    "tagline": "A unique minimum with singular local curvature",
+    "description": "Powell Singular combines squared and fourth-power linear forms in four variables. All residuals vanish together only at the origin.",
+    "chapter": 5,
+    "section": "5.6.6",
+    "formula": "\\begin{aligned}f(\\mathbf{x})={}&(x_1+10x_2)^2+5(x_3-x_4)^2\\\\&+(x_2-2x_3)^4+10(x_1-x_4)^4.\\end{aligned}",
+    "domainLatex": "\\mathbf{x}\\in[-4,5]^4",
+    "properties": [
+      "Fixed dimension: 4",
+      "Convex",
+      "Smooth and coupled",
+      "Singular Hessian at the optimum"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at (0, 0, 0, 0).",
+    "insightTitle": "A unique solution can have degenerate curvature",
+    "insight": "Only the two squared terms contribute to the Hessian at zero. They supply curvature in two independent directions. A global fit can hide the remaining flat directions, and low fitness–distance correlation does not imply several minima.",
+    "exercise": "Derive the Hessian at the origin and find its null space. Explain how the fourth-power terms still enforce a unique minimizer.",
+    "technicalNote": "The fingerprint evaluates all four variables. Any two-coordinate display is a numerical slice and must state both fixed coordinates. A slice is not a replacement for the full four-dimensional benchmark; the book does not claim a complete two-dimensional surface.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "convex",
+      "coupled",
+      "slice"
+    ]
+  },
+  "quadratic_asymmetric": {
+    "tagline": "A coupled quadratic with a negative target",
+    "description": "This fixed quadratic has linear terms, a cross term and an additive offset. Its minimum is shifted from the origin but remains inside the prescribed box.",
+    "chapter": 5,
+    "section": "5.6.7",
+    "formula": "\\begin{aligned}f(x_1,x_2)={}&-3803.84-138.08x_1-232.92x_2\\\\&+128.08x_1^2+203.64x_2^2+182.25x_1x_2.\\end{aligned}",
+    "domainLatex": "(x_1,x_2)\\in[-10,10]^2",
+    "properties": [
+      "Strongly convex",
+      "Smooth",
+      "Non-separable",
+      "Negative optimum value"
+    ],
+    "optimumText": "The unique minimum is approximately −3873.72418219 at (0.19388017, 0.48513391), obtained by solving the linear stationarity equations.",
+    "insightTitle": "The offset and the bounds need explicit treatment",
+    "insight": "The positive-definite Hessian determines a unique basin. The cross term tilts its contours, while the linear terms shift their center. Values near the domain boundaries can be positive even though the minimum is negative.",
+    "exercise": "Solve the stationarity equations and verify that the solution lies within [−10, 10]². Evaluate a boundary corner and compute its error relative to the negative optimum.",
+    "technicalNote": "The displayed decimal coefficients define the exact variant. Keep the full [−10, 10]² bounds when reproducing its fingerprint. A shifted quadratic is symmetric about its own minimizer; the historical name does not imply asymmetric curvature on opposite sides.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "convex",
+      "coupled"
+    ]
+  },
+  "absolute_value_sum": {
+    "tagline": "A convex landscape with sharp corners",
+    "description": "Absolute Value Sum is the L₁ norm. It gives a simple continuous example that is convex and separable but not differentiable everywhere.",
+    "chapter": 7,
+    "section": "7.3.3",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n}|x_i|=\\|\\mathbf{x}\\|_1",
+    "domainLatex": "\\mathbf{x}\\in[-100,100]^n,\\qquad n\\geq1",
+    "properties": [
+      "Convex",
+      "Separable",
+      "Continuous",
+      "Nonsmooth on coordinate hyperplanes"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin. Strict convexity is not needed for this uniqueness.",
+    "insightTitle": "A quadratic fit does not certify smoothness",
+    "insight": "A nonsmooth function can still have a strong quadratic trend. Under uniform sampling on a symmetric box, the optimal quadratic projection has population R² = 15/16. This is a statement about fit, not differentiability.",
+    "exercise": "Find the subgradient at a point with a zero coordinate. For a uniform variable on [−1, 1], derive the R² of regressing its absolute value on an intercept and its square.",
+    "technicalNote": "At a nonzero coordinate, the subgradient component is its sign. At zero, any component in [−1, 1] is valid. The population R² statement assumes independent uniform coordinates; finite-sample adjusted R² can differ.",
+    "references": [
+      {
+        "label": "Boyd and Vandenberghe: Convex Optimization",
+        "url": "https://web.stanford.edu/~boyd/cvxbook/"
+      }
+    ],
+    "categories": [
+      "nonsmooth",
+      "convex",
+      "separable"
+    ]
+  },
+  "helical_valley": {
+    "tagline": "A curved valley with a declared angle branch",
+    "description": "Helical Valley is a three-dimensional sum of squared residuals. Its angular convention creates a branch cut that must be distinguished from the curved valley itself.",
+    "chapter": 7,
+    "section": "7.6.1",
+    "formula": "\\begin{aligned}f(\\mathbf{x})&=100\\left[(x_3-10\\theta)^2+(r-1)^2\\right]+x_3^2,\\\\r&=\\sqrt{x_1^2+x_2^2},\\qquad q=\\frac{\\operatorname{atan2}(x_2,x_1)}{2\\pi},\\\\\\theta&=\\begin{cases}q+1,&q<-1/4,\\\\q,&q\\geq-1/4.\\end{cases}\\end{aligned}",
+    "domainLatex": "\\mathbf{x}\\in[-10,10]^3,\\qquad x_1^2+x_2^2>0",
+    "properties": [
+      "Fixed dimension: 3",
+      "Non-separable",
+      "Axis excluded",
+      "Discontinuous across the branch cut"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at (1, 0, 0). The classical starting point (−1, 0, 0) has f = 2500.",
+    "insightTitle": "A branch convention changes objective values",
+    "insight": "The angle lies in [−1/4, 3/4). Along the negative x₂ direction, the limits from the two sides differ. For x₃ = 0 and x₂ = −1, the objective approaches 625 from positive x₁ and 5625 from negative x₁.",
+    "exercise": "Evaluate points approaching (0, −1, 0) from both signs of x₁. Compare this branch with an unmodified principal atan2 angle and locate the changed values.",
+    "technicalNote": "The canonical evaluator rejects the axis x₁ = x₂ = 0. Plot invalid points as gaps and do not interpolate across the branch cut. A numerical two-coordinate slice must state the fixed third coordinate. The fingerprint evaluates the full three-dimensional punctured box.",
+    "references": [
+      {
+        "label": "MINPACK test collection: Helical Valley residuals",
+        "url": "https://www.netlib.org/minpack/ex/file17"
+      },
+      {
+        "label": "Fletcher and Powell (1963): A Rapidly Convergent Descent Method for Minimization",
+        "url": "https://galton.uchicago.edu/~lekheng/courses/302/classics/fletcher-powell.pdf"
+      }
+    ],
+    "categories": [
+      "discontinuous",
+      "coupled",
+      "slice"
+    ]
+  }
+}

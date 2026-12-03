@@ -10,6 +10,8 @@ The evaluator and its helper definitions below are copied verbatim.
 """
 from __future__ import annotations
 
+from itertools import product
+from math import factorial
 import numpy as np
 
 HARTMANN_ALPHA = np.array([1., 1.2, 3., 3.2])
@@ -36,10 +38,10 @@ DIMENSION = 3
 BOUNDS = np.array([(0, 1), (0, 1), (0, 1)], dtype=float)
 OPTIMA = [[0.1145888871646054, 0.5556488936096586, 0.852546982112207]]
 OPTIMUM_VALUE = -3.8627797873326624
+PLOT_TARGET = 'objective'
 
 
-def evaluate(X):
-    """Evaluate the verified instance; reject invalid or out-of-box points."""
+def _validated_points(X):
     X = np.asarray(X, dtype=float)
     if X.ndim != 2 or X.shape[1] != DIMENSION:
         raise ValueError(f"Expected shape (N, {DIMENSION})")
@@ -47,13 +49,19 @@ def evaluate(X):
         raise ValueError("Coordinates must be finite")
     if np.any(X < BOUNDS[:, 0]) or np.any(X > BOUNDS[:, 1]):
         raise ValueError("Coordinates must lie within BOUNDS")
-    return hartmann(X)
+    return X
+
+
+def evaluate(X):
+    """Evaluate the fixed instance (the expectation for a noisy objective)."""
+    return hartmann(_validated_points(X))
+
 
 
 if __name__ == "__main__":
-    center = BOUNDS.mean(axis=1)
+    center = np.array(None, dtype=float) if False else BOUNDS.mean(axis=1)
     points = [center]
     if OPTIMA is not None:
-        points.extend(OPTIMA)
+        points.extend(OPTIMA[:3])
     for point, value in zip(points, evaluate(points)):
         print(f"x={np.asarray(point)}  f(x)={value:.15g}")

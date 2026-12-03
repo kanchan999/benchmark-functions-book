@@ -1,0 +1,1077 @@
+{
+  "ackley": {
+    "tagline": "A central basin with oscillatory surroundings",
+    "description": "Ackley combines a radial exponential term with an exponential of averaged cosines. Its central basin and outer oscillations appear differently at different plotting scales.",
+    "chapter": 6,
+    "section": "6.2.1",
+    "formula": "\\begin{aligned}f(\\mathbf{x})={}&-20\\exp\\left(-0.2\\sqrt{\\frac{1}{n}\\sum_{i=1}^{n}x_i^2}\\right)\\\\&-\\exp\\left(\\frac{1}{n}\\sum_{i=1}^{n}\\cos(2\\pi x_i)\\right)+20+e\\end{aligned}",
+    "domainLatex": "\\mathbf{x}\\in[-32.768,32.768]^n,\\qquad n\\geq1",
+    "properties": [
+      "Multimodal",
+      "Non-separable for n ≥ 2",
+      "Continuous",
+      "Nondifferentiable at the origin"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin.",
+    "insightTitle": "Sampling scale changes the picture",
+    "insight": "The radial term varies slowly far from the centre. A broad sample may emphasize that outer region and poorly resolve the central basin. A smaller window reveals different local structure.",
+    "exercise": "Compare the full domain with a window around the origin using the same sample size. Explain why a change in the measured features does not change the formula.",
+    "technicalNote": "The parameters are 20, 0.2 and 2π, as in the book. The function is smooth away from the origin. The radial norm creates a cusp at the optimum; a visually smooth plot does not remove it.",
+    "references": [],
+    "categories": [
+      "multimodal",
+      "nonsmooth",
+      "coupled"
+    ]
+  },
+  "csendes": {
+    "tagline": "Damped oscillations at every scale",
+    "description": "Csendes combines a sextic envelope with oscillations that become faster near zero. The value at zero is defined by continuity.",
+    "chapter": 6,
+    "section": "6.2.2",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n}g(x_i),\\qquad g(t)=\\begin{cases}t^6[2+\\sin(1/t)],&t\\ne0,\\\\0,&t=0.\\end{cases}",
+    "domainLatex": "\\mathbf{x}\\in[-1,1]^n,\\qquad n\\geq1",
+    "properties": [
+      "Separable",
+      "Multimodal",
+      "Twice continuously differentiable",
+      "Continuous extension at zero"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin. Every nonzero coordinate contributes a positive value.",
+    "insightTitle": "A small value can hide coordinate error",
+    "insight": "Each summand lies between t⁶ and 3t⁶. This flat envelope can give a small objective error before the coordinates are close to zero. No finite plotting grid resolves all nearby oscillations.",
+    "exercise": "Prove the bounds t⁶ ≤ g(t) ≤ 3t⁶. Compare objective error and distance to zero for a sequence of decreasing positive coordinates.",
+    "technicalNote": "The summand is C², but not C³, at zero. It is smooth elsewhere. The implementation evaluates zero directly; adding an epsilon to the denominator would change the function.",
+    "references": [],
+    "categories": [
+      "multimodal",
+      "separable"
+    ]
+  },
+  "griewank": {
+    "tagline": "Fine oscillations beneath a broad trend",
+    "description": "Griewank combines a quadratic sum with a product of cosines. The product couples coordinates and creates local minima beneath the broad quadratic envelope.",
+    "chapter": 6,
+    "section": "6.2.3",
+    "formula": "f(\\mathbf{x})=1+\\frac{1}{4000}\\sum_{i=1}^{n}x_i^2-\\prod_{i=1}^{n}\\cos\\left(\\frac{x_i}{\\sqrt{i}}\\right)",
+    "domainLatex": "\\mathbf{x}\\in[-600,600]^n,\\qquad n\\geq1",
+    "properties": [
+      "Multimodal",
+      "Non-separable for n ≥ 2",
+      "Smooth",
+      "Unique global minimum"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin.",
+    "insightTitle": "A strong quadratic fit can hide local wells",
+    "insight": "The cosine product lies between −1 and 1. Across the full domain, the quadratic term can dominate a fitted model. A nearly quadratic fingerprint therefore does not establish a single basin.",
+    "exercise": "Compare two-dimensional samples from [−600, 600]² and [−10, 10]². Keep the sample size and seeds fixed. Identify which features change.",
+    "technicalNote": "The coordinate index in the cosine denominator starts at one. The book's fingerprint uses n = 2. A full-domain surface can hide the bounded oscillations; inspect a local window as well.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "coupled"
+    ]
+  },
+  "stretched_v": {
+    "tagline": "Radial ripples with a sharp central minimum",
+    "description": "Stretched V Sine Wave adds terms over adjacent coordinate pairs. Each term combines a fractional-power envelope with a squared sine.",
+    "chapter": 6,
+    "section": "6.2.4",
+    "formula": "\\begin{aligned}f(\\mathbf{x})&=\\sum_{i=1}^{n-1}s_i^{1/4}\\left[0.1+\\sin^2(50s_i^{1/10})\\right],\\\\s_i&=x_i^2+x_{i+1}^2.\\end{aligned}",
+    "domainLatex": "\\mathbf{x}\\in[-10,10]^n,\\qquad n\\geq2",
+    "properties": [
+      "Multimodal",
+      "Adjacent-coordinate coupling",
+      "Continuous",
+      "Nonsmooth at zero coordinate pairs"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin. The positive 0.1 term prevents nonzero rings from reaching zero.",
+    "insightTitle": "An envelope does not remove competing troughs",
+    "insight": "The two-dimensional surface has radial oscillations within a growing envelope. In higher dimensions, overlapping coordinate pairs share variables. A low-order fit does not describe every trough.",
+    "exercise": "For n = 2, restrict the function to (r, 0). Explain the roles of the fractional power, the sine term, and the positive offset.",
+    "technicalNote": "The powers act on squared pair radii. This formula differs from Schaffer F7: its offset is 0.1, and it does not square an average after summing.",
+    "references": [],
+    "categories": [
+      "multimodal",
+      "nonsmooth",
+      "coupled"
+    ]
+  },
+  "alpine2": {
+    "tagline": "Oscillatory factors joined by a product",
+    "description": "Alpine 2 multiplies square-root-weighted sine terms. A negative sign makes the displayed problem a minimization problem.",
+    "chapter": 6,
+    "section": "6.3.1",
+    "formula": "f(\\mathbf{x})=-\\prod_{i=1}^{n}\\sqrt{x_i}\\sin x_i",
+    "domainLatex": "\\mathbf{x}\\in[0,10]^n,\\qquad n\\geq1",
+    "properties": [
+      "Multimodal",
+      "Coupled for n ≥ 2",
+      "Smooth at positive coordinates",
+      "Finite first derivative at boundary zero"
+    ],
+    "optimumText": "The minimum is −aⁿ at xᵢ = b, where b ≈ 7.917052726 and a = √b sin b ≈ 2.808131180. For the two-dimensional instance, f ≈ −7.885600724.",
+    "insightTitle": "The sign convention matters",
+    "insight": "Changing the sign interchanges minimization and maximization. Products of factors with different signs create wells of different depths. The global target is away from the centre of the box.",
+    "exercise": "Differentiate √t sin t for t > 0. Locate its largest value on [0, 10], then recover the two-dimensional reference value.",
+    "technicalNote": "The one-coordinate factor has a continuous first derivative at zero, but its second derivative diverges there. The reference value depends on dimension. This negated product must not be compared with a maximization form without converting the objective sense.",
+    "references": [],
+    "categories": [
+      "multimodal",
+      "coupled"
+    ]
+  },
+  "cosine_mixture": {
+    "tagline": "A small periodic term changes the quadratic landscape",
+    "description": "Cosine Mixture adds a cosine modulation to each squared coordinate. This instance fixes the frequency at 5π and uses a positive quadratic term.",
+    "chapter": 6,
+    "section": "6.3.2",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n}\\left[x_i^2-0.1\\cos(5\\pi x_i)\\right]",
+    "domainLatex": "\\mathbf{x}\\in[-1,1]^n,\\qquad n\\geq1",
+    "properties": [
+      "Smooth",
+      "Separable",
+      "Multimodal",
+      "Unique global minimum"
+    ],
+    "optimumText": "The unique global minimum is f = −0.1n at the origin. The two-dimensional reference value is −0.2.",
+    "insightTitle": "A coefficient is part of the definition",
+    "insight": "Every summand is at least −0.1, which gives a direct lower bound. The frequency creates extra local minima. Replacing 5π by 2π at this amplitude produces a different landscape.",
+    "exercise": "Prove the lower bound and uniqueness of the origin. Compare the stationary points of the 5π and 2π one-dimensional variants on [−1, 1].",
+    "technicalNote": "The implemented convention is a minimization problem with positive xᵢ² and negative 0.1 cos(5πxᵢ). Reversing either sign or changing the frequency changes the instance.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "separable"
+    ]
+  },
+  "levy": {
+    "tagline": "Unequal coordinate wells around a shifted solution",
+    "description": "Levy applies a separate affine transformation to each coordinate. Squared sine terms create local wells around the noncentral global solution.",
+    "chapter": 6,
+    "section": "6.3.3",
+    "formula": "\\begin{aligned}f(\\mathbf{x})={}&\\sin^2(\\pi w_1)\\\\&+\\sum_{i=1}^{n-1}(w_i-1)^2[1+10\\sin^2(\\pi w_i+1)]\\\\&+(w_n-1)^2[1+\\sin^2(2\\pi w_n)],\\\\w_i={}&1+(x_i-1)/4.\\end{aligned}",
+    "domainLatex": "\\mathbf{x}\\in[-10,10]^n,\\qquad n\\geq1",
+    "properties": [
+      "Smooth",
+      "Separable",
+      "Multimodal",
+      "Global optimum away from zero"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at (1, …, 1). Each nonnegative term vanishes there.",
+    "insightTitle": "A coordinate transformation need not create coupling",
+    "insight": "Every term still depends on a single coordinate. The endpoint terms differ from the interior terms, so fitted curvatures can differ. Separability and equal coordinate shape are separate properties.",
+    "exercise": "Group the formula into one function per coordinate. Explain why the transformation wᵢ = 1 + (xᵢ − 1)/4 preserves additive separability.",
+    "technicalNote": "The middle sine argument is πwᵢ + 1, not π(wᵢ + 1). The final term uses 2πwₙ. Keep these two conventions distinct when translating the formula.",
+    "references": [
+      {
+        "label": "BoTorch: Levy implementation",
+        "url": "https://botorch.readthedocs.io/en/stable/_modules/botorch/test_functions/synthetic.html#Levy"
+      }
+    ],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "separable"
+    ]
+  },
+  "rastrigin": {
+    "tagline": "Periodic wells within a quadratic envelope",
+    "description": "Rastrigin adds a cosine term to each squared coordinate. The oscillations create many local minima while the quadratic term raises values away from the origin.",
+    "chapter": 6,
+    "section": "6.3.4",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n}\\left[x_i^2+10\\left(1-\\cos(2\\pi x_i)\\right)\\right]",
+    "domainLatex": "\\mathbf{x}\\in[-5.12,5.12]^n,\\qquad n\\geq1",
+    "properties": [
+      "Multimodal",
+      "Separable",
+      "Smooth",
+      "Unique global minimum"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin. Every summand is nonnegative.",
+    "insightTitle": "Modality and separability are distinct",
+    "insight": "Each coordinate contributes independently, even though its contribution has several wells. This separates the effect of local minima from the effect of variable coupling.",
+    "exercise": "Plot a one-dimensional coordinate slice. Locate several local minima numerically and compare their positions with the integer points.",
+    "technicalNote": "This is the unshifted, unrotated formula with cosine amplitude 10. The book's fingerprint uses n = 2. Results for this separable form do not establish results for a rotated form.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "separable"
+    ]
+  },
+  "salomon": {
+    "tagline": "Concentric troughs around a norm cusp",
+    "description": "Salomon depends only on Euclidean distance from the origin. A cosine creates radial rings, while a linear norm term raises their envelope.",
+    "chapter": 6,
+    "section": "6.3.5",
+    "formula": "f(\\mathbf{x})=1-\\cos(2\\pi r)+0.1r,\\qquad r=\\lVert\\mathbf{x}\\rVert_2",
+    "domainLatex": "\\mathbf{x}\\in[-100,100]^n,\\qquad n\\geq1",
+    "properties": [
+      "Radially symmetric",
+      "Multimodal",
+      "Coupled for n ≥ 2",
+      "Nondifferentiable at the origin"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin. Both terms are nonnegative, and 0.1r is positive for r > 0.",
+    "insightTitle": "Dimension changes the sampled radii",
+    "insight": "The radial period is always one. Increasing dimension changes where a uniform box sample lies in radius, rather than changing that period. A fingerprint therefore depends on dimension and domain.",
+    "exercise": "Plot the radial profile and the radius distribution of uniform samples in dimensions 2, 5 and 10. Compare the two sources of variation.",
+    "technicalNote": "The function is continuous and smooth away from the origin. The 0.1‖x‖₂ term creates a first-derivative cusp at zero. A smooth-looking surface does not remove this mathematical cusp.",
+    "references": [],
+    "categories": [
+      "multimodal",
+      "nonsmooth",
+      "coupled"
+    ]
+  },
+  "weierstrass": {
+    "tagline": "A smooth finite sum with very fine oscillations",
+    "description": "This Weierstrass benchmark uses 21 frequency levels. Frequencies increase geometrically while their amplitudes decrease.",
+    "chapter": 6,
+    "section": "6.3.6",
+    "formula": "\\begin{aligned}f(\\mathbf{x})&=\\sum_{i=1}^{n}\\sum_{k=0}^{20}a^k\\cos[2\\pi b^k(x_i+1/2)]-n\\sum_{k=0}^{20}a^k\\cos(\\pi b^k)\\\\&=2\\sum_{i=1}^{n}\\sum_{k=0}^{20}2^{-k}\\sin^2(\\pi3^k x_i),\\qquad a=\\tfrac12,\\ b=3.\\end{aligned}",
+    "domainLatex": "\\mathbf{x}\\in[-0.5,0.5]^n,\\qquad n\\geq1",
+    "properties": [
+      "Smooth finite sum",
+      "Separable",
+      "Multimodal",
+      "Widely separated frequency scales"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin on this box. The equivalent sum of squared sines is nonnegative.",
+    "insightTitle": "Mathematical smoothness is not grid resolution",
+    "insight": "Every finite term is smooth, so the complete finite sum is smooth. A coarse grid can still miss its fine oscillations. Finite differences can also change substantially with step size.",
+    "exercise": "Prove the equivalence of the shifted-cosine and squared-sine formulas using the fact that 3ᵏ is odd. Compare plots at two grid resolutions.",
+    "technicalNote": "The truncation is k = 0, …, 20. Nowhere differentiability of the corresponding infinite series does not apply here. The squared-sine implementation reduces cancellation at the reference zero.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "separable"
+    ]
+  },
+  "alpine1": {
+    "tagline": "A Cartesian set of sharp global minima",
+    "description": "Alpine 1 sums absolute values of oscillatory coordinate terms. Many distinct points attain the same zero value.",
+    "chapter": 6,
+    "section": "6.4.1",
+    "formula": "f(\\mathbf{x})=\\sum_{i=1}^{n}\\left|x_i\\sin x_i+0.1x_i\\right|",
+    "domainLatex": "\\mathbf{x}\\in[-10,10]^n,\\qquad n\\geq1",
+    "properties": [
+      "Separable",
+      "Multimodal",
+      "Continuous",
+      "Nonsmooth at coordinate zeros of each summand"
+    ],
+    "optimumText": "The minimum is f = 0 at every point in Zⁿ, where Z = {0} ∪ {t ∈ [−10, 10] : sin t = −0.1}. There are eight scalar zeros, hence 64 global optima in two dimensions.",
+    "insightTitle": "The origin is one valid target among many",
+    "insight": "Factoring t(sin t + 0.1) gives the complete scalar zero set. The linear term does not give the origin a better value than the other zeros. Distance to the nearest valid target avoids this artificial preference.",
+    "exercise": "List the eight scalar roots in [−10, 10]. Construct the 64 two-dimensional optima and distinguish finding one from recovering all of them.",
+    "technicalNote": "The complete target set is a Cartesian product. Its Euclidean distance can be computed by finding the nearest scalar zero in each coordinate. An absolute value must enclose the whole coordinate expression.",
+    "references": [],
+    "categories": [
+      "multimodal",
+      "nonsmooth",
+      "separable"
+    ]
+  },
+  "deb1": {
+    "tagline": "Equally spaced wells with equal global values",
+    "description": "Deb 1 is a negative mean of sixth powers of sines. On the unit box, every coordinate has five equally good minimizing positions.",
+    "chapter": 6,
+    "section": "6.4.2",
+    "formula": "f(\\mathbf{x})=-\\frac1n\\sum_{i=1}^{n}\\sin^6(5\\pi x_i)",
+    "domainLatex": "\\mathbf{x}\\in[0,1]^n,\\qquad n\\geq1",
+    "properties": [
+      "Smooth",
+      "Separable",
+      "Multimodal",
+      "5ⁿ global optima"
+    ],
+    "optimumText": "The minimum is f = −1 whenever every coordinate is in {0.1, 0.3, 0.5, 0.7, 0.9}. The two-dimensional instance has 25 global optima.",
+    "insightTitle": "Single-solution search and coverage are different tasks",
+    "insight": "Any one of the 25 targets solves the two-dimensional minimization problem. A coverage experiment instead counts distinct targets recovered under a stated tolerance. Counting duplicate points would inflate that result.",
+    "exercise": "Derive the five scalar optimum positions. Compare distances to one chosen target and to the nearest point of the complete 25-point set.",
+    "technicalNote": "This entry uses [0, 1]ⁿ. Extending the box changes the number of global optima. The nearest-set distance in the saved fingerprint includes all five positions in every coordinate.",
+    "references": [
+      {
+        "label": "OPFUNU: Deb 1 formula; this companion uses the unit box",
+        "url": "https://opfunu.readthedocs.io/en/v1.0.2/_modules/opfunu/name_based/d_func.html#Deb01"
+      }
+    ],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "separable"
+    ]
+  },
+  "mishra1": {
+    "tagline": "A monotone surface with an irrelevant coordinate",
+    "description": "Mishra 1 depends on the sum of its first n − 1 coordinates. Its final coordinate does not affect the value.",
+    "chapter": 6,
+    "section": "6.4.4",
+    "formula": "f(\\mathbf{x})=(1+g)^g,\\qquad g=n-\\sum_{i=1}^{n-1}x_i",
+    "domainLatex": "\\mathbf{x}\\in[0,1]^n,\\qquad n\\geq2",
+    "properties": [
+      "Smooth",
+      "Convex",
+      "Monotone in active coordinates",
+      "Continuous optimum set"
+    ],
+    "optimumText": "The minimum is f = 2 when xᵢ = 1 for i < n; xₙ is arbitrary in [0, 1]. In two dimensions the entire edge x₁ = 1 is optimal.",
+    "insightTitle": "An inactive coordinate should not create distance error",
+    "insight": "The function decreases as any active coordinate increases. Its exact distance to the optimum set ignores the final coordinate. Selecting one endpoint as the sole target would introduce an irrelevant error.",
+    "exercise": "Show that u ↦ (1 + u)ᵘ is increasing and convex for u ≥ 1. Derive the distance from a point in the box to the complete optimum set.",
+    "technicalNote": "The measured instance has n = 2 and is additively separable because only x₁ is active. For n > 2, the nonlinear outer function couples the active coordinates. This is a monotone contrast, not a multimodal benchmark.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "convex",
+      "separable"
+    ]
+  },
+  "mishra2": {
+    "tagline": "A monotone coupled surface on the unit box",
+    "description": "Mishra 2 uses a weighted sum of overlapping coordinate pairs. Every coordinate affects the objective, unlike the last coordinate of Mishra 1.",
+    "chapter": 6,
+    "section": "6.4.4",
+    "formula": "f(\\mathbf{x})=(1+h)^h,\\qquad h=n-\\frac12\\sum_{i=1}^{n-1}(x_i+x_{i+1})",
+    "domainLatex": "\\mathbf{x}\\in[0,1]^n,\\qquad n\\geq2",
+    "properties": [
+      "Smooth",
+      "Convex",
+      "Coupled",
+      "Monotone toward a box corner"
+    ],
+    "optimumText": "The unique global minimum is f = 2 at (1, …, 1). Every coordinate must reach its upper bound to minimize h.",
+    "insightTitle": "A nonlinear outer function creates coupling",
+    "insight": "The inner expression is linear, but raising 1 + h to the power h couples its coordinate contributions. The resulting objective is convex on this box and decreases toward the upper corner.",
+    "exercise": "For n = 2, write h explicitly and calculate the gradient. Explain why convexity does not imply additive separability.",
+    "technicalNote": "All measurements use n = 2. The end coordinates have half the interior-coordinate weight when n > 2. Its placement in Chapter 6 does not imply that it has competing local minima.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "convex",
+      "coupled"
+    ]
+  },
+  "mishra7": {
+    "tagline": "A polynomial with a continuous zero set",
+    "description": "Mishra 7 squares the difference between a coordinate product and n factorial. In two dimensions, its optimal points lie on a bounded hyperbola.",
+    "chapter": 6,
+    "section": "6.4.4",
+    "formula": "f(\\mathbf{x})=\\left(\\prod_{i=1}^{n}x_i-n!\\right)^2",
+    "domainLatex": "\\mathbf{x}\\in[-10,10]^n,\\qquad n\\geq2",
+    "properties": [
+      "Smooth polynomial",
+      "Coupled",
+      "Nonconvex",
+      "Continuous optimum set"
+    ],
+    "optimumText": "For the measured n = 2 instance, f = 0 at every point satisfying x₁x₂ = 2 inside the box. The points (1, 2) and (2, 1) are only two examples.",
+    "insightTitle": "A continuous target set cannot be replaced by a few points",
+    "insight": "A total-degree-two polynomial cannot represent the two-dimensional fourth-degree objective exactly. A model with higher-degree interaction products may fit it. These different model spaces must not share an ambiguous quadratic label.",
+    "exercise": "Parameterize both feasible branches of x₁x₂ = 2. Expand the objective and identify the term missing from a total-degree-two regression model.",
+    "technicalNote": "FDC is unavailable because an exact distance to the bounded optimum set is not implemented. In general the zero set exists only if n! ≤ 10ⁿ; otherwise the constrained minimum is (n! − 10ⁿ)².",
+    "references": [],
+    "categories": [
+      "smooth",
+      "coupled"
+    ]
+  },
+  "mishra11": {
+    "tagline": "The gap between arithmetic and geometric means",
+    "description": "This Mishra 11 variant squares the difference between the arithmetic and geometric means of coordinate magnitudes. Equal magnitudes give zero.",
+    "chapter": 6,
+    "section": "6.4.4",
+    "formula": "f(\\mathbf{x})=\\left[\\frac1n\\sum_{i=1}^{n}|x_i|-\\left(\\prod_{i=1}^{n}|x_i|\\right)^{1/n}\\right]^2",
+    "domainLatex": "\\mathbf{x}\\in[-10,10]^n,\\qquad n\\geq2",
+    "properties": [
+      "Continuous",
+      "Coupled",
+      "Nonsmooth on coordinate-zero sets",
+      "Continuous optimum set"
+    ],
+    "optimumText": "The minimum is f = 0 exactly when all coordinate magnitudes are equal. For n = 2, the optimum set is the union of x₂ = x₁ and x₂ = −x₁ inside the box.",
+    "insightTitle": "Optimal sets need not be isolated points",
+    "insight": "The arithmetic–geometric mean inequality gives the zero set directly. Its two diagonals meet at the origin, so the full two-dimensional set is not a smooth manifold there.",
+    "exercise": "Use the equality condition of the arithmetic–geometric mean inequality to derive the optimum set. Find the nearest optimal point to (2, −5).",
+    "technicalNote": "Writing aᵢ = |xᵢ| and ā = mean(a), the exact Euclidean distance to this set is √∑(aᵢ − ā)². This is the distance used for FDC. The AM–GM variant must be stated explicitly.",
+    "references": [],
+    "categories": [
+      "nonsmooth",
+      "coupled"
+    ]
+  },
+  "parsopoulos": {
+    "tagline": "A rectangular grid of twelve optimal points",
+    "description": "Parsopoulos combines a cosine square in the first coordinate with a sine square in the second. Their different phases determine the target grid.",
+    "chapter": 6,
+    "section": "6.5.16",
+    "formula": "f(x_1,x_2)=\\cos^2x_1+\\sin^2x_2",
+    "domainLatex": "(x_1,x_2)\\in[-5,5]^2",
+    "properties": [
+      "Smooth",
+      "Separable",
+      "Multimodal",
+      "Twelve global optima"
+    ],
+    "optimumText": "The minimum is f = 0 at x₁ = π/2 + kπ and x₂ = ℓπ within the box. The four feasible first-coordinate values and three second-coordinate values give twelve targets.",
+    "insightTitle": "Phase changes move the entire optimum set",
+    "insight": "Both terms are nonnegative, so both must vanish at an optimum. Replacing the sine square with another cosine square shifts the grid. The function name alone does not fix the target convention.",
+    "exercise": "List all feasible k and ℓ and form the twelve points. Compare the target set with that of cos²x₁ + cos²x₂.",
+    "technicalNote": "The verified function is fixed at two dimensions and uses cos²x₁ + sin²x₂. The nearest-optimum distance includes all twelve points. A scalable sum of cosine squares is a different variant.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "separable"
+    ]
+  },
+  "periodic": {
+    "tagline": "Repeated wells with a slightly better central basin",
+    "description": "Periodic combines a sum of squared sines with a negative exponential term. The exponential distinguishes the origin from the repeated outer wells.",
+    "chapter": 6,
+    "section": "6.4.5",
+    "formula": "f(\\mathbf{x})=1+\\sum_{i=1}^{n}\\sin^2x_i-0.1\\exp\\left(-\\sum_{i=1}^{n}x_i^2\\right)",
+    "domainLatex": "\\mathbf{x}\\in[-10,10]^n,\\qquad n\\geq1",
+    "properties": [
+      "Smooth",
+      "Multimodal",
+      "Coupled for n ≥ 2",
+      "Unique global minimum"
+    ],
+    "optimumText": "The unique global minimum is f = 0.9 at the origin. The exponential is at most one, and every squared sine is nonnegative.",
+    "insightTitle": "Similar well values need careful error reporting",
+    "insight": "Far from the origin, the exponential correction becomes small. The other wells can have values close to one, while the central well reaches 0.9. Objective error must use the correct nonzero reference value.",
+    "exercise": "Prove the lower bound 0.9 and its equality condition. Evaluate the function at the origin and at nearby multiples of π.",
+    "technicalNote": "The sine part is additive, but the exponential of the sum couples the coordinates. Saved measurements use the raw objective, including the additive constant one.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "coupled"
+    ]
+  },
+  "schaffer_f7": {
+    "tagline": "An oscillatory mean followed by a square",
+    "description": "The untransformed Schaffer F7 base function couples adjacent coordinate pairs. It squares the average of positive radial terms.",
+    "chapter": 6,
+    "section": "6.3.7",
+    "formula": "\\begin{aligned}f(\\mathbf{x})&=\\left[\\frac{1}{n-1}\\sum_{i=1}^{n-1}\\sqrt{s_i}\\left(1+\\sin^2(50s_i^{1/5})\\right)\\right]^2,\\\\s_i&=\\sqrt{x_i^2+x_{i+1}^2}.\\end{aligned}",
+    "domainLatex": "\\mathbf{x}\\in[-100,100]^n,\\qquad n\\geq2",
+    "properties": [
+      "Multimodal",
+      "Coupled",
+      "Continuous",
+      "Not smooth at all zero-pair configurations"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at the origin. The factor 1 + sin²(·) never vanishes.",
+    "insightTitle": "Parentheses determine the landscape",
+    "insight": "The square encloses the whole mean. Moving it inside the sum changes the function. The positive oscillatory factor gives a growing envelope rather than additional zero-valued rings.",
+    "exercise": "Simplify the formula for n = 2. Compare its radial profile with Stretched V Sine Wave and list every algebraic difference.",
+    "technicalNote": "This is the base formula before COCO shifts, rotations, conditioning, penalties and objective offsets. Its domain here is [−100, 100]ⁿ. It is not the complete transformed BBOB test problem.",
+    "references": [
+      {
+        "label": "COCO: Schaffer F7 definition and transformations",
+        "url": "https://coco-platform.org/testsuites/bbob/functions/f18.html"
+      }
+    ],
+    "categories": [
+      "multimodal",
+      "nonsmooth",
+      "coupled"
+    ]
+  },
+  "schwefel226": {
+    "tagline": "Competing wells far from the box centre",
+    "description": "Schwefel 2.26 sums oscillatory coordinate terms. The best coordinate value is positive and lies far from zero.",
+    "chapter": 6,
+    "section": "6.4.6",
+    "formula": "\\begin{aligned}f(\\mathbf{x})&=\\sum_{i=1}^{n}\\left[c-x_i\\sin\\sqrt{|x_i|}\\right],\\\\c&=x_0\\sin\\sqrt{x_0},\\qquad x_0=420.9687462275036.\\end{aligned}",
+    "domainLatex": "\\mathbf{x}\\in[-500,500]^n,\\qquad n\\geq1",
+    "properties": [
+      "Separable",
+      "Multimodal",
+      "Continuously differentiable",
+      "Not twice differentiable at coordinate zero"
+    ],
+    "optimumText": "The stored reference value is f = 0 at xᵢ ≈ 420.9687462275036 for every coordinate. The offset uses the same stored target coordinate.",
+    "insightTitle": "The centre is not a privileged solution",
+    "insight": "The best well lies away from the box centre. This supports tests of initialization and boundary handling, but it does not establish a universal difficulty order relative to centrally located functions.",
+    "exercise": "Find the stationary points of t sin √t for t > 0. Compare the residual at the reference target when c is computed precisely and when it is rounded to 418.9829.",
+    "technicalNote": "The implemented constant is computed from x₀ rather than the shorter decimal 418.9829. The function is C¹ across coordinate-zero hyperplanes, but not C² there. It is smooth away from those hyperplanes.",
+    "references": [],
+    "categories": [
+      "multimodal",
+      "separable"
+    ]
+  },
+  "adjiman": {
+    "tagline": "A smooth optimum on an asymmetric boundary",
+    "description": "Adjiman combines a trigonometric product with a rational term. The two coordinates have different bounds.",
+    "chapter": 6,
+    "section": "6.5.1",
+    "formula": "f(x_1,x_2)=\\cos x_1\\sin x_2-\\frac{x_1}{1+x_2^2}",
+    "domainLatex": "x_1\\in[-1,2],\\qquad x_2\\in[-1,1]",
+    "properties": [
+      "Smooth",
+      "Coupled",
+      "Fixed dimension: 2",
+      "Boundary optimum"
+    ],
+    "optimumText": "The reference minimum is approximately −2.021806783 at (2, 0.105783469). The first coordinate lies on its upper bound.",
+    "insightTitle": "Boundary handling is part of the problem",
+    "insight": "The rational term produces a strong trend in the first coordinate. The trigonometric product changes the local shape. A method must respect the asymmetric box while approaching a boundary solution.",
+    "exercise": "Restrict the function to x₁ = 2. Solve the resulting one-dimensional stationary-point equation and compare with the reference second coordinate.",
+    "technicalNote": "The bounds are [−1, 2] × [−1, 1], not one repeated interval. A constrained boundary minimum need not have a zero unconstrained gradient. No general modality claim is inferred from the chapter title.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "coupled"
+    ]
+  },
+  "biggs_exp5": {
+    "tagline": "Five exponential parameters fitted to eleven observations",
+    "description": "Biggs EXP5 is a nonlinear least-squares problem with synthetic data. Its five parameters control three decay rates and two amplitudes.",
+    "chapter": 6,
+    "section": "6.5.2",
+    "formula": "\\begin{aligned}f(\\mathbf{x})&=\\sum_{i=1}^{11}r_i(\\mathbf{x})^2,\\\\r_i(\\mathbf{x})&=x_3e^{-t_i x_1}-x_4e^{-t_i x_2}+3e^{-t_i x_5}-y_i,\\\\t_i&=0.1i,\\qquad i=1,\\ldots,11,\\\\y_i&=e^{-t_i}-5e^{-10t_i}+3e^{-4t_i}.\\end{aligned}",
+    "domainLatex": "\\mathbf{x}\\in[0,20]^5",
+    "properties": [
+      "Smooth",
+      "Coupled",
+      "Fixed dimension: 5",
+      "Nonlinear least squares"
+    ],
+    "optimumText": "The global value f = 0 is attained at (1, 10, 1, 5, 4), where all eleven residuals vanish. This supplied solution is not a uniqueness claim.",
+    "insightTitle": "Residual structure offers an additional check",
+    "insight": "A sum of squares cannot be negative. Substituting the known parameter vector verifies every residual separately. Similar fitted decay rates can also produce parameter sensitivity, which a global quadratic fit alone cannot diagnose.",
+    "exercise": "Substitute (1, 10, 1, 5, 4) into each residual. Derive the five columns of the residual Jacobian and compare their magnitudes at this point.",
+    "technicalNote": "This is EXP5 with eleven observations and a fixed third amplitude of 3. It is not EXP4 or EXP6. The function page shows a two-coordinate slice; the other three parameter values must be stated.",
+    "references": [
+      {
+        "label": "OPFUNU: Biggs EXP5 residual definition",
+        "url": "https://opfunu.readthedocs.io/en/v1.0.2/_modules/opfunu/name_based/b_func.html#BiggsExp05"
+      }
+    ],
+    "categories": [
+      "smooth",
+      "coupled",
+      "slice"
+    ]
+  },
+  "bird": {
+    "tagline": "Two best wells related by a simultaneous period shift",
+    "description": "Bird combines exponential trigonometric terms with a squared coordinate difference. The box contains two equivalent global targets.",
+    "chapter": 6,
+    "section": "6.5.3",
+    "formula": "f(x_1,x_2)=\\sin x_1\\,e^{(1-\\cos x_2)^2}+\\cos x_2\\,e^{(1-\\sin x_1)^2}+(x_1-x_2)^2",
+    "domainLatex": "(x_1,x_2)\\in[-2\\pi,2\\pi]^2",
+    "properties": [
+      "Smooth",
+      "Multimodal",
+      "Coupled",
+      "Two global optima"
+    ],
+    "optimumText": "The reference minimum is approximately −106.764536749 at (4.701043134, 3.152938524) and at that point minus (2π, 2π).",
+    "insightTitle": "Symmetry determines the target set",
+    "insight": "Shifting both coordinates by the same period preserves the trigonometric terms and their difference. Both feasible reference points are valid solutions. Distance to just one would penalize the other.",
+    "exercise": "Verify the identity f(x₁ + 2π, x₂ + 2π) = f(x₁, x₂). Identify which shifted reference points remain in the declared box.",
+    "technicalNote": "This is the box-constrained Bird formula. It does not include the additional feasible-region constraint used in the Mishra Bird problem. The reference coordinates are numerical approximations.",
+    "references": [
+      {
+        "label": "OPFUNU: Bird implementation",
+        "url": "https://opfunu.readthedocs.io/en/v1.0.2/_modules/opfunu/name_based/b_func.html#Bird"
+      }
+    ],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "coupled"
+    ]
+  },
+  "bohachevsky1": {
+    "tagline": "A separable quadratic envelope with local ripples",
+    "description": "Bohachevsky 1 adds separate cosine terms to a weighted quadratic. Its coordinate directions have different curvatures and frequencies.",
+    "chapter": 6,
+    "section": "6.5.4",
+    "formula": "f(x_1,x_2)=x_1^2+2x_2^2+0.3[1-\\cos(3\\pi x_1)]+0.4[1-\\cos(4\\pi x_2)]",
+    "domainLatex": "(x_1,x_2)\\in[-100,100]^2",
+    "properties": [
+      "Smooth",
+      "Separable",
+      "Multimodal",
+      "Unique global minimum"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at (0, 0). Every term in this equivalent nonnegative form is nonnegative.",
+    "insightTitle": "A broad quadratic fit can hide local minima",
+    "insight": "The cosine terms remain bounded while the quadratic grows. Across the large box, a fitted model can look nearly quadratic. A small window is needed to inspect the local ripples.",
+    "exercise": "Separate the objective into its two coordinate terms. Compare their second derivatives at zero and their behaviour over a full cosine period.",
+    "technicalNote": "The entry is Bohachevsky variant 1. Variants 2 and 3 change the cosine coupling. The nonnegative form is algebraically equivalent to subtracting the two cosines and adding 0.7.",
+    "references": [
+      {
+        "label": "OPFUNU: Bohachevsky 1 implementation",
+        "url": "https://opfunu.readthedocs.io/en/v1.0.2/_modules/opfunu/name_based/b_func.html#Bohachevsky1"
+      }
+    ],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "separable"
+    ]
+  },
+  "branin": {
+    "tagline": "Three equal solutions along a curved valley",
+    "description": "Branin RCOS combines a squared curved-valley residual with a cosine. Its two coordinate intervals are different.",
+    "chapter": 6,
+    "section": "6.5.5",
+    "formula": "f(x_1,x_2)=\\left(x_2-\\frac{5.1x_1^2}{4\\pi^2}+\\frac{5x_1}{\\pi}-6\\right)^2+10\\left(1-\\frac1{8\\pi}\\right)\\cos x_1+10",
+    "domainLatex": "x_1\\in[-5,10],\\qquad x_2\\in[0,15]",
+    "properties": [
+      "Smooth",
+      "Multimodal",
+      "Coupled",
+      "Three equal global minima"
+    ],
+    "optimumText": "The global value is 5/(4π) ≈ 0.397887358 at (−π, 12.275), (π, 2.275), and (3π, 2.475).",
+    "insightTitle": "Several targets require a nearest-set convention",
+    "insight": "All three reference points have the same objective value. A run approaching one should not be assessed against another selected point. Finding one solution and recovering all three require different success criteria.",
+    "exercise": "Substitute the three listed points into the squared residual. Derive the common objective value from the cosine term.",
+    "technicalNote": "This is the original RCOS parameterization on [−5, 10] × [0, 15]. Rescaled, noisy and modified Branin variants have different feature values and sometimes different optimum sets.",
+    "references": [
+      {
+        "label": "SFU test-function library: Branin and its variants",
+        "url": "https://www.sfu.ca/~ssurjano/branin.html"
+      }
+    ],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "coupled"
+    ]
+  },
+  "bukin6": {
+    "tagline": "A narrow nonsmooth valley with one best point",
+    "description": "Bukin 6 measures deviation from a parabola and from a preferred first-coordinate value. The square-root term creates a sharp valley.",
+    "chapter": 6,
+    "section": "6.5.6",
+    "formula": "f(x_1,x_2)=100\\sqrt{|x_2-0.01x_1^2|}+0.01|x_1+10|",
+    "domainLatex": "x_1\\in[-15,-5],\\qquad x_2\\in[-3,3]",
+    "properties": [
+      "Continuous",
+      "Nonsmooth",
+      "Coupled",
+      "One local minimum on the stated box"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at (−10, 1). Both nonnegative terms vanish there.",
+    "insightTitle": "Valley geometry differs from competing minima",
+    "insight": "Moving vertically toward the parabola decreases the first term. Moving along that parabola toward x₁ = −10 then decreases the second. This gives a descent path from every other point in the box.",
+    "exercise": "Use the two-part descent argument to rule out any other local minimum. Explain why a narrow valley can still slow numerical search.",
+    "technicalNote": "The coefficients differ by 10,000, but their ratio is not a Hessian condition number. The function is nonsmooth on the parabola and at x₁ = −10. It is not tagged multimodal for this domain.",
+    "references": [],
+    "categories": [
+      "nonsmooth",
+      "coupled"
+    ]
+  },
+  "cross_in_tray": {
+    "tagline": "Four equal wells separated by nonsmooth sets",
+    "description": "Cross-in-Tray combines sines, a radial exponential, and absolute values. Independent coordinate sign changes preserve its value.",
+    "chapter": 6,
+    "section": "6.5.7",
+    "formula": "f(x_1,x_2)=-10^{-4}\\left[\\left|\\sin x_1\\sin x_2\\exp\\left(\\left|100-\\frac{\\sqrt{x_1^2+x_2^2}}{\\pi}\\right|\\right)\\right|+1\\right]^{1/10}",
+    "domainLatex": "(x_1,x_2)\\in[-10,10]^2",
+    "properties": [
+      "Multimodal",
+      "Coupled",
+      "Continuous",
+      "Four equal global minima"
+    ],
+    "optimumText": "The reference value is approximately −2.062611871 at all four sign combinations (±a, ±a), where a ≈ 1.349406685.",
+    "insightTitle": "Absolute values preserve symmetry and create cusps",
+    "insight": "All four best wells belong to the target set. The absolute values create nonsmooth behaviour on sine-zero sets, while the positive one inside the outer power keeps its base away from zero.",
+    "exercise": "Verify invariance under x₁ ↦ −x₁ and x₂ ↦ −x₂. Explain why a distance to only one of the four reference points is incomplete.",
+    "technicalNote": "Keep the negative 10⁻⁴ factor, the inner absolute value, the added one, and the outer power 0.1 in their stated positions. Moving any of them changes the objective.",
+    "references": [],
+    "categories": [
+      "multimodal",
+      "nonsmooth",
+      "coupled"
+    ]
+  },
+  "deb3": {
+    "tagline": "Equal wells with unequal coordinate spacing",
+    "description": "Deb 3 applies a shifted power transformation before the sine. Its global values match Deb 1, but its optimum positions are no longer equally spaced.",
+    "chapter": 6,
+    "section": "6.4.3",
+    "formula": "f(\\mathbf{x})=-\\frac1n\\sum_{i=1}^{n}\\sin^6\\left[5\\pi(x_i^{3/4}-0.05)\\right]",
+    "domainLatex": "\\mathbf{x}\\in[0,1]^n,\\qquad n\\geq1",
+    "properties": [
+      "Separable",
+      "Multimodal",
+      "Smooth at positive coordinates",
+      "Unbounded derivative at boundary zero"
+    ],
+    "optimumText": "The minimum is f = −1 when xᵢ = (0.15 + 0.2kᵢ)^(4/3), with kᵢ ∈ {0, 1, 2, 3, 4}. There are 5ⁿ optima, including 25 in two dimensions.",
+    "insightTitle": "Changing coordinates changes spacing",
+    "insight": "The power transformation preserves the equal minimum value while changing distances between neighbouring targets. A fixed matching tolerance therefore has a different geometric meaning than it does for Deb 1.",
+    "exercise": "Derive the five scalar target coordinates. Compare consecutive gaps with those of Deb 1 and explain the effect on a coverage test.",
+    "technicalNote": "The unit box keeps xᵢ^(3/4) real. The subtraction 0.05 is inside the sine argument. This is the shifted-power sine formula, not a cosine-product function with the same informal name.",
+    "references": [
+      {
+        "label": "OPFUNU: Deb 3 shifted-power formula; domain restricted here",
+        "url": "https://opfunu.readthedocs.io/en/v1.0.2/_modules/opfunu/name_based/d_func.html#Deb03"
+      }
+    ],
+    "categories": [
+      "multimodal",
+      "nonsmooth",
+      "separable"
+    ]
+  },
+  "deckkers_aarts": {
+    "tagline": "Two deep minima in an eighth-degree polynomial",
+    "description": "Deckkers–Aarts combines strongly unequal quadratic terms with higher powers of squared radius. The best points lie on the second-coordinate axis.",
+    "chapter": 6,
+    "section": "6.5.8",
+    "formula": "f(x_1,x_2)=10^5x_1^2+x_2^2-(x_1^2+x_2^2)^2+10^{-5}(x_1^2+x_2^2)^4",
+    "domainLatex": "(x_1,x_2)\\in[-20,20]^2",
+    "properties": [
+      "Smooth polynomial",
+      "Degree eight",
+      "Coupled",
+      "Two global optima"
+    ],
+    "optimumText": "The reference minimum is approximately −24776.5183423 at (0, ±14.945112152). The values ±15 are only rough location estimates.",
+    "insightTitle": "A large coefficient does not tell the whole story",
+    "insight": "The 10⁵ coefficient creates a strong directional scale difference. Higher-degree terms determine the deep off-centre minima. The full Hessian changes with position, so one coefficient ratio is not a global condition number.",
+    "exercise": "Restrict the objective to x₁ = 0. Differentiate the resulting polynomial and refine the two nonzero global-minimum coordinates.",
+    "technicalNote": "The final term is 10⁻⁵(x₁² + x₂²)⁴, which has total degree eight. Both symmetric targets are included in the saved nearest-optimum distance.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "coupled"
+    ]
+  },
+  "egg_crate": {
+    "tagline": "Periodic wells inside a nonnegative quadratic envelope",
+    "description": "Egg Crate adds squared sine terms to a two-dimensional quadratic. Each coordinate contributes independently.",
+    "chapter": 6,
+    "section": "6.5.9",
+    "formula": "f(x_1,x_2)=x_1^2+x_2^2+25\\left(\\sin^2x_1+\\sin^2x_2\\right)",
+    "domainLatex": "(x_1,x_2)\\in[-5,5]^2",
+    "properties": [
+      "Smooth",
+      "Separable",
+      "Multimodal",
+      "Unique global minimum"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at (0, 0). A nonzero coordinate makes the quadratic term positive.",
+    "insightTitle": "Two periodic benchmarks can have different scales",
+    "insight": "The sine modulation and quadratic term have comparable magnitudes over this box. Comparing this function with Rastrigin requires attention to both the period and the domain.",
+    "exercise": "Derive the scalar stationary-point equation. Compare its local minima with those of a one-dimensional Rastrigin slice.",
+    "technicalNote": "This reference is two-dimensional and uses sine arguments in radians without an additional π factor. Its amplitude is 25. Do not substitute a differently scaled periodic function.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "separable"
+    ]
+  },
+  "egg_holder": {
+    "tagline": "A boundary target among many irregular wells",
+    "description": "Egg Holder combines oscillatory square roots of absolute affine expressions. The two coordinates enter each other’s amplitudes and phases.",
+    "chapter": 6,
+    "section": "6.5.10",
+    "formula": "\\begin{aligned}f(x_1,x_2)={}&-(x_2+47)\\sin\\sqrt{|x_2+x_1/2+47|}\\\\&-x_1\\sin\\sqrt{|x_1-x_2-47|}.\\end{aligned}",
+    "domainLatex": "(x_1,x_2)\\in[-512,512]^2",
+    "properties": [
+      "Multimodal",
+      "Coupled",
+      "Continuous",
+      "Nonsmooth on square-root zero sets"
+    ],
+    "optimumText": "The supplied global reference is approximately −959.640662721 at (512, 404.231805123). Its first coordinate is on the upper box boundary.",
+    "insightTitle": "Basin discovery and boundary handling interact",
+    "insight": "The box contains many competing wells and a boundary target. A solver experiment should record success across repeated runs, rather than use one attractive surface view as evidence of reliability.",
+    "exercise": "Evaluate the function along x₁ = 512 near the reference second coordinate. Compare this boundary profile with an interior parallel slice.",
+    "technicalNote": "The shifts by 47, the factor x₁/2 in the first square root, and the signs of both terms are essential. The target coordinates are numerical, and the function is fixed at two dimensions.",
+    "references": [],
+    "categories": [
+      "multimodal",
+      "nonsmooth",
+      "coupled"
+    ]
+  },
+  "goldstein_price": {
+    "tagline": "A coupled polynomial with a large value range",
+    "description": "Goldstein–Price multiplies two polynomial factors. A small coordinate box can still contain very large changes in objective value.",
+    "chapter": 6,
+    "section": "6.5.11",
+    "formula": "\\begin{aligned}f(x_1,x_2)&=[1+(x_1+x_2+1)^2A]\\,[30+(2x_1-3x_2)^2B],\\\\A&=19-14x_1+3x_1^2-14x_2+6x_1x_2+3x_2^2,\\\\B&=18-32x_1+12x_1^2+48x_2-36x_1x_2+27x_2^2.\\end{aligned}",
+    "domainLatex": "(x_1,x_2)\\in[-2,2]^2",
+    "properties": [
+      "Smooth polynomial",
+      "Multimodal",
+      "Coupled",
+      "Nonzero global reference value"
+    ],
+    "optimumText": "The global minimum is f = 3 at (0, −1). Errors should be measured relative to three, not zero.",
+    "insightTitle": "Monotone transformations change numerical features",
+    "insight": "A logarithm preserves the ordering of positive objective values. It changes regression fits, differences, and other scale-sensitive features. The saved measurements describe the raw objective.",
+    "exercise": "Verify f(0, −1) = 3. Compare a plot of f with a plot of log f and identify which geometric and numerical statements remain unchanged.",
+    "technicalNote": "Both quadratic polynomials A and B are part of the definition. Omitting terms or replacing the raw objective with its logarithm gives a different measured function.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "coupled"
+    ]
+  },
+  "hartmann3": {
+    "tagline": "A fixed three-dimensional multimodal example",
+    "description": "Hartmann 3-D is a negative sum of four localized exponential terms. Their amplitudes, widths and centres are fixed by the constants below.",
+    "chapter": 6,
+    "section": "6.5.12",
+    "formula": "\\begin{aligned}f(\\mathbf{x})&=-\\sum_{i=1}^{4}\\alpha_i\\exp\\left[-\\sum_{j=1}^{3}A_{ij}(x_j-P_{ij})^2\\right],\\\\\\boldsymbol{\\alpha}&=(1,1.2,3,3.2)^{\\mathsf T},\\\\A&=\\begin{pmatrix}3&10&30\\\\0.1&10&35\\\\3&10&30\\\\0.1&10&35\\end{pmatrix},\\\\P&=10^{-4}\\begin{pmatrix}3689&1170&2673\\\\4699&4387&7470\\\\1091&8732&5547\\\\381&5743&8828\\end{pmatrix}.\\end{aligned}",
+    "domainLatex": "\\mathbf{x}\\in[0,1]^3",
+    "properties": [
+      "Fixed dimension: 3",
+      "Multimodal",
+      "Non-separable",
+      "Smooth"
+    ],
+    "optimumText": "The global minimum is approximately −3.862779787 at (0.114588887, 0.555648894, 0.852546982). These coordinates and the value are numerical approximations.",
+    "insightTitle": "A slice shows only part of the landscape",
+    "insight": "A surface over two coordinates fixes the third coordinate. Its minimum can differ from the full three-dimensional minimum. Changing the fixed coordinate reveals different sections of the same objective.",
+    "exercise": "Compare slices at several fixed third-coordinate values. Include a value near 0.852546982. Explain why a minimum in one slice need not be stationary in three dimensions.",
+    "technicalNote": "This is the unscaled three-dimensional variant. The constants define the function; the rounded optimum does not. A two-dimensional display must state its fixed coordinate. The book's individual Hartmann fingerprint table uses six dimensions, so it must not be substituted for this variant.",
+    "references": [
+      {
+        "label": "SFU test-function library: Hartmann 3-D implementation",
+        "url": "https://www.sfu.ca/~ssurjano/Code/hart3m.html"
+      }
+    ],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "coupled",
+      "slice"
+    ]
+  },
+  "hartmann6": {
+    "tagline": "Four smooth terms in a six-dimensional landscape",
+    "description": "Hartmann 6-D is a negative sum of four localized exponential terms. Its fixed coefficient matrices define the unscaled instance.",
+    "chapter": 6,
+    "section": "6.5.12",
+    "formula": "\\begin{aligned}f(\\mathbf{x})&=-\\sum_{i=1}^{4}\\alpha_i\\exp\\left[-\\sum_{j=1}^{6}A_{ij}(x_j-P_{ij})^2\\right],\\\\\\boldsymbol{\\alpha}&=(1,1.2,3,3.2)^{\\mathsf T},\\\\A&=\\begin{pmatrix}10&3&17&3.5&1.7&8\\\\0.05&10&17&0.1&8&14\\\\3&3.5&1.7&10&17&8\\\\17&8&0.05&10&0.1&14\\end{pmatrix},\\\\P&=10^{-4}\\begin{pmatrix}1312&1696&5569&124&8283&5886\\\\2329&4135&8307&3736&1004&9991\\\\2348&1451&3522&2883&3047&6650\\\\4047&8828&8732&5743&1091&381\\end{pmatrix}.\\end{aligned}",
+    "domainLatex": "\\mathbf{x}\\in[0,1]^6",
+    "properties": [
+      "Fixed dimension: 6",
+      "Smooth",
+      "Multimodal",
+      "Coupled"
+    ],
+    "optimumText": "The supplied global reference is approximately −3.322368011 at (0.20168952, 0.15001069, 0.47687398, 0.27533243, 0.31165162, 0.65730054). All displayed coordinates are numerical approximations.",
+    "insightTitle": "A two-coordinate slice is only one section",
+    "insight": "The plotted surface fixes four coordinates. Its geometry can change when those coordinates change. Four exponential terms do not imply four local minima or four exact targets.",
+    "exercise": "Evaluate the reference point, then vary two coordinates while fixing the others. Explain why minimizing a slice alone does not solve the six-dimensional problem.",
+    "technicalNote": "This is the raw negative sum. No output centring, division, noise, or coordinate rescaling is applied. The matrices differ from Hartmann 3-D, and the saved fingerprint uses all six coordinates.",
+    "references": [
+      {
+        "label": "BoTorch: unscaled Hartmann implementation",
+        "url": "https://botorch.readthedocs.io/en/stable/_modules/botorch/test_functions/synthetic.html#Hartmann"
+      }
+    ],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "coupled",
+      "slice"
+    ]
+  },
+  "hosaki": {
+    "tagline": "A quartic factor multiplied by an exponential profile",
+    "description": "Hosaki multiplies a quartic in the first coordinate by x₂² exp(−x₂). The two factors give a compact but coupled surface.",
+    "chapter": 6,
+    "section": "6.5.13",
+    "formula": "f(x_1,x_2)=\\left(1-8x_1+7x_1^2-\\frac73x_1^3+\\frac14x_1^4\\right)x_2^2e^{-x_2}",
+    "domainLatex": "x_1\\in[0,5],\\qquad x_2\\in[0,6]",
+    "properties": [
+      "Smooth",
+      "Multimodal",
+      "Coupled product",
+      "Fixed dimension: 2"
+    ],
+    "optimumText": "The global minimum occurs at the exact coordinates (4, 2). Its value is −(52/3)e⁻² ≈ −2.345811576.",
+    "insightTitle": "A product is not an additive separation",
+    "insight": "Each factor depends on one coordinate, but their product couples the effect of changing either coordinate. The sign of the quartic factor changes how the second-coordinate profile should be optimized.",
+    "exercise": "Evaluate the quartic at x₁ = 4 and differentiate x₂² exp(−x₂). Recover the exact expression for the reference minimum.",
+    "technicalNote": "The coordinate intervals are [0, 5] and [0, 6]. The factor −(7/3)x₁³ and the final x₁⁴/4 term must both be retained. The displayed decimal optimum value is rounded.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "coupled"
+    ]
+  },
+  "keane": {
+    "tagline": "Two axis minima with a continuous origin extension",
+    "description": "This Keane function divides a nonnegative trigonometric numerator by radius and changes the sign. The origin is assigned its limiting value zero.",
+    "chapter": 6,
+    "section": "6.5.14",
+    "formula": "f(x_1,x_2)=\\begin{cases}-\\dfrac{\\sin^2(x_1-x_2)\\sin^2(x_1+x_2)}{\\sqrt{x_1^2+x_2^2}},&(x_1,x_2)\\ne(0,0),\\\\0,&(x_1,x_2)=(0,0).\\end{cases}",
+    "domainLatex": "(x_1,x_2)\\in[0,10]^2",
+    "properties": [
+      "Multimodal",
+      "Coupled",
+      "Origin defined by continuity",
+      "Smooth away from the origin"
+    ],
+    "optimumText": "The reference value is approximately −0.673667521 at (0, a) and (a, 0), where a ≈ 1.393249075.",
+    "insightTitle": "A vanishing numerator can remove a denominator singularity",
+    "insight": "Near the origin, the numerator is of order at most r⁴, so the quotient tends to zero. Far away, division by radius reduces the magnitude of the wells. It does not reward increasingly distant points.",
+    "exercise": "Use |sin t| ≤ |t| to prove continuity at the origin. Then examine the restriction to x₁ = 0 and recover the reference axis location.",
+    "technicalNote": "The origin is included and evaluated exactly as zero. The saved target set contains both nonnegative axis solutions. This two-dimensional formula differs from other functions called Keane bump functions.",
+    "references": [],
+    "categories": [
+      "multimodal",
+      "coupled"
+    ]
+  },
+  "langerman": {
+    "tagline": "Overlapping localized terms without a certified target",
+    "description": "This Langerman instance has five coordinates and five specified centres. Oscillating radial terms overlap, so a centre need not minimize the complete sum.",
+    "chapter": 6,
+    "section": "6.5.15",
+    "formula": "\\begin{aligned}f(\\mathbf{x})&=-\\sum_{i=1}^{5}c_i e^{-d_i(\\mathbf{x})/\\pi}\\cos[\\pi d_i(\\mathbf{x})],\\\\d_i(\\mathbf{x})&=\\sum_{j=1}^{5}(x_j-A_{ij})^2,\\\\\\mathbf c&=(0.806,0.517,0.100,0.908,0.965)^{\\mathsf T},\\\\A&=\\begin{pmatrix}9.681&0.667&4.783&9.095&3.517\\\\9.400&2.041&3.788&7.931&2.882\\\\8.025&9.152&5.114&7.621&4.564\\\\2.196&0.415&5.649&6.979&9.510\\\\8.074&8.777&3.467&1.863&6.708\\end{pmatrix}.\\end{aligned}",
+    "domainLatex": "\\mathbf{x}\\in[0,10]^5",
+    "properties": [
+      "Smooth",
+      "Multimodal",
+      "Coupled",
+      "No certified global target supplied"
+    ],
+    "optimumText": "No certified global optimum or global value is supplied for these constants. The reference target is unavailable; observed best values are not labelled as proven optima.",
+    "insightTitle": "The largest coefficient does not certify the best point",
+    "insight": "At a centre, the other four terms generally remain nonzero. Thus f(aᵢ) is not exactly −cᵢ, and the centre need not be stationary. A numerical search supplies a candidate, not a certificate.",
+    "exercise": "Evaluate all five centres and compare each value with −cᵢ. Estimate the gradient at one centre to test whether it is stationary for the complete sum.",
+    "technicalNote": "The rows of A are centres, not asserted optima. FDC and errors relative to a certified optimum are unavailable. A displayed surface fixes three of the five coordinates and must identify those fixed values.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "coupled",
+      "slice"
+    ]
+  },
+  "schaffer_f6": {
+    "tagline": "Smooth radial rings around a unique zero",
+    "description": "Schaffer F6 combines a radial sine square with a damping denominator. It approaches a nearly flat value far from the central basin.",
+    "chapter": 6,
+    "section": "6.5.17",
+    "formula": "f(x_1,x_2)=\\frac12+\\frac{\\sin^2\\sqrt{x_1^2+x_2^2}-1/2}{[1+0.001(x_1^2+x_2^2)]^2}",
+    "domainLatex": "(x_1,x_2)\\in[-100,100]^2",
+    "properties": [
+      "Smooth",
+      "Radially symmetric",
+      "Multimodal",
+      "Coupled"
+    ],
+    "optimumText": "The unique global minimum is f = 0 at (0, 0). Nonzero ring troughs remain above zero.",
+    "insightTitle": "Damping can conceal a narrow central basin",
+    "insight": "The denominator reduces the oscillation amplitude as radius increases. A broad sample may describe the outer region while resolving the central basin poorly. Success should be reported at explicit error tolerances.",
+    "exercise": "Write the objective as a function of r ≥ 0. Compare its behaviour near zero and for large r, then contrast its radial argument with Schaffer F7.",
+    "technicalNote": "Despite the displayed square root, sin²√s has a smooth power-series extension at s = 0. F6 and F7 differ in both envelope and oscillation formula; they are not a one-parameter controlled comparison.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "coupled"
+    ]
+  },
+  "shubert": {
+    "tagline": "Eighteen global targets from two scalar extrema sets",
+    "description": "Shubert multiplies two identical finite cosine sums. A negative scalar extremum paired with a positive one gives a global minimum.",
+    "chapter": 6,
+    "section": "6.5.18",
+    "formula": "f(x_1,x_2)=q(x_1)q(x_2),\\qquad q(t)=\\sum_{i=1}^{5}i\\cos[(i+1)t+i]",
+    "domainLatex": "(x_1,x_2)\\in[-10,10]^2",
+    "properties": [
+      "Smooth",
+      "Multimodal",
+      "Coupled product",
+      "Eighteen global optima"
+    ],
+    "optimumText": "The minimum is approximately −186.730908831 at all 18 points of (L × U) ∪ (U × L), where L ≈ {−7.708313735, −1.425128428, 4.858056879} and U ≈ {−7.083506408, −0.800321100, 5.482864207}.",
+    "insightTitle": "A product can turn scalar extrema into many targets",
+    "insight": "L contains the three smallest-value positions of q on the interval; U contains the three largest-value positions. Pairing them in both orders yields 2 × 3 × 3 targets. This gives a direct way to check the count.",
+    "exercise": "Solve q′(t) = 0 numerically on [−10, 10]. Identify L and U, then construct and evaluate all eighteen global-target candidates.",
+    "technicalNote": "The index runs from one to five, and the phase is (i + 1)t + i. The target coordinates are numerical refinements. Saved FDC uses the complete eighteen-point set, not a single representative.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "coupled"
+    ]
+  },
+  "six_hump_camel": {
+    "tagline": "Six local minima and two equally good global solutions",
+    "description": "Six-Hump Camel is a two-dimensional polynomial with a coupling term x₁x₂. Point symmetry pairs its stationary structure.",
+    "chapter": 6,
+    "section": "6.5.19",
+    "formula": "f(x_1,x_2)=\\left(4-2.1x_1^2+\\frac13x_1^4\\right)x_1^2+x_1x_2+(-4+4x_2^2)x_2^2",
+    "domainLatex": "x_1\\in[-3,3],\\qquad x_2\\in[-2,2]",
+    "properties": [
+      "Smooth polynomial",
+      "Multimodal",
+      "Coupled",
+      "Two equal global minima"
+    ],
+    "optimumText": "The global reference value is approximately −1.031628453 at ±(0.089842014, −0.712656403). These two targets are distinct from the four other local minima.",
+    "insightTitle": "Symmetry gives a testable sampling question",
+    "insight": "The objective is unchanged by replacing x with −x. A symmetry-respecting experiment can compare how often repeated runs reach each global basin. Unequal counts in a small sample do not by themselves prove bias.",
+    "exercise": "Verify point symmetry and derive the gradient. Use multiple starting points to find the six local minima, then identify the two global ones.",
+    "technicalNote": "The x₁ and x₂ bounds differ. The polynomial has total degree six, and the saved distance convention uses the nearer of both global references. The coordinates and objective value shown are rounded.",
+    "references": [
+      {
+        "label": "BoTorch: Six-Hump Camel implementation",
+        "url": "https://botorch.readthedocs.io/en/stable/_modules/botorch/test_functions/synthetic.html#SixHumpCamel"
+      }
+    ],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "coupled"
+    ]
+  },
+  "vincent": {
+    "tagline": "Equal minima spaced evenly in logarithmic coordinates",
+    "description": "Vincent applies a sine to the logarithm of each positive coordinate. The resulting optimum positions have unequal spacing in the original coordinates.",
+    "chapter": 6,
+    "section": "6.4.7",
+    "formula": "f(\\mathbf{x})=-\\frac1n\\sum_{i=1}^{n}\\sin(10\\log x_i)",
+    "domainLatex": "\\mathbf{x}\\in[0.25,10]^n,\\qquad n\\geq1",
+    "properties": [
+      "Smooth on the stated domain",
+      "Separable",
+      "Multimodal",
+      "6ⁿ global optima"
+    ],
+    "optimumText": "The minimum is f = −1 at every Cartesian combination xᵢ = exp[(1 + 4kᵢ)π/20], where kᵢ ∈ {−2, −1, 0, 1, 2, 3}. The two-dimensional instance has 36 global optima.",
+    "insightTitle": "A compact optimum description differs from full enumeration",
+    "insight": "The nearest-set distance is inexpensive because each coordinate can be treated separately. Listing all 6ⁿ points still has exponential output size. A coverage claim should state whether it returns points or a product-set description.",
+    "exercise": "Derive the six scalar optimum positions from sin(10 log x) = 1. Compare their gaps before and after taking logarithms.",
+    "technicalNote": "The logarithm is natural, and the domain excludes zero. Saved FDC measurements use Euclidean distance in the original coordinates to the complete Cartesian target set.",
+    "references": [],
+    "categories": [
+      "smooth",
+      "multimodal",
+      "separable"
+    ]
+  }
+}

@@ -3,8 +3,9 @@ import '../styles/global.css';
 import 'katex/dist/katex.min.css';
 import Brand from '../components/Brand.astro';
 import { url } from '../lib/paths';
+import { release } from '../lib/catalog';
 interface Props { title?: string; description?: string; home?: boolean; }
-const { title = 'Benchmark Explorer', description = 'An interactive companion to Benchmark Functions for Continuous Optimization. Explore eight landscapes and their Python implementations.', home = false } = Astro.props;
+const { title = 'Benchmark Explorer', description = 'Explore 68 benchmark functions from the book. Interactive landscapes, exact definitions and runnable Python implementations for students and researchers.', home = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -36,7 +37,7 @@ const { title = 'Benchmark Explorer', description = 'An interactive companion to
         <p>A companion by Kusum Deep and Kanchan Rajwar.<br />Built for students and researchers.</p>
         <a class="text-link" href={url('#functions')}>Explore the collection</a>
       </div>
-      <div class="container footer-bottom"><span>Companion v0.1 · Book revision: 3 December 2026</span><span>Definitions. Landscapes. Reproducible code.</span></div>
+      <div class="container footer-bottom"><span>Companion v{release} · Book revision: 3 December 2026</span><span>Definitions. Landscapes. Reproducible code.</span></div>
     </footer>
   </body>
 </html>

@@ -2,9 +2,22 @@
 import { Code } from 'astro:components';
 import Layout from '../layouts/Layout.astro';
 import HeroExplorer from '../components/HeroExplorer';
-import { catalog } from '../lib/catalog';
+import { catalog, release } from '../lib/catalog';
 import { base, url } from '../lib/paths';
-const groups: Record<string,string> = { sphere: 'Smooth baseline', rosenbrock: 'Curved valley', rastrigin: 'Multimodal', ackley: 'Multimodal', griewank: 'Multimodal', step: 'Discontinuous', absolute_value_sum: 'Nonsmooth', hartmann3: '3D slice' };
+const total = catalog.length;
+const chapters = [...new Set(catalog.map((f) => f.chapter))].sort((a, b) => a - b);
+const dimensions = [...new Set(catalog.map((f) => f.dimension))].sort((a, b) => a - b);
+const categoryLabels: Record<string, string> = {
+  smooth: 'Smooth', multimodal: 'Multimodal', nonsmooth: 'Nonsmooth',
+  discontinuous: 'Discontinuous', convex: 'Convex', separable: 'Separable',
+  coupled: 'Coupled', slice: 'Higher-dimensional slices', expectation: 'Expected objectives',
+};
+const availableCategories = Object.entries(categoryLabels).filter(([key]) => catalog.some((f) => f.categories.includes(key)));
+const classification = (categories: string[]) => {
+  const order = ['expectation', 'discontinuous', 'nonsmooth', 'convex', 'multimodal', 'smooth', 'separable', 'coupled'];
+  const selected = order.filter((key) => categories.includes(key));
+  return selected.slice(0, 2).map((key) => key === 'expectation' ? 'Expected objective' : categoryLabels[key]).join(' · ');
+};
 const example = `import numpy as np\n\ndef sphere(X):\n    return np.sum(X**2, axis=1)\n\npoints = np.array([[0., 0.], [1., 2.]])\nprint(sphere(points))\n# [0. 5.]`;
 ---
 <Layout home>
@@ -19,24 +32,29 @@ const example = `import numpy as np\n\ndef sphere(X):\n    return np.sum(X**2, a
       </div>
       <HeroExplorer base={base} client:load />
     </div>
-    <div class="container hero-bottom"><span>8 interactive functions</span><span>Exact definitions</span><span>NumPy implementations</span><span>For learning and research</span></div>
+    <div class="container hero-bottom"><span>{total} benchmark functions</span><span>Exact definitions</span><span>NumPy implementations</span><span>For learning and research</span></div>
   </section>
 
   <section id="functions" class="section catalog-section">
     <div class="container">
       <div class="section-heading"><div><p class="eyebrow">THE FUNCTION COLLECTION</p><h2>Different landscapes.<br />Different challenges.</h2></div><p>Start with a familiar surface. Then explore valleys,<br class="desktop-break" /> local minima, plateaus and sharp corners.</p></div>
-      <div class="catalog-controls">
-        <div class="filter-tabs" role="group" aria-label="Filter functions"><button data-filter="all" aria-pressed="true">All functions</button><button data-filter="smooth" aria-pressed="false">Smooth</button><button data-filter="multimodal" aria-pressed="false">Multimodal</button><button data-filter="nonsmooth" aria-pressed="false">Nonsmooth &amp; steps</button></div>
-        <label class="search-field"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.6"/></svg><span class="sr-only">Search functions</span><input id="function-search" type="search" placeholder="Search functions" /></label>
+      <div class="catalog-controls catalog-controls-expanded" id="catalog-controls" hidden>
+        <div class="catalog-filters">
+          <label class="catalog-filter" for="function-category"><span>Landscape</span><select id="function-category" aria-controls="function-grid"><option value="all">All properties</option>{availableCategories.map(([key, label]) => <option value={key}>{label}</option>)}</select></label>
+          <label class="catalog-filter" for="function-chapter"><span>Chapter</span><select id="function-chapter" aria-controls="function-grid"><option value="all">All chapters</option>{chapters.map((chapter) => <option value={chapter}>Chapter {chapter}</option>)}</select></label>
+          <label class="catalog-filter" for="function-dimension"><span>Dimension</span><select id="function-dimension" aria-controls="function-grid"><option value="all">All dimensions</option>{dimensions.map((dimension) => <option value={dimension}>{dimension} dimensions</option>)}</select></label>
+        </div>
+        <label class="search-field catalog-search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.6"/></svg><span class="sr-only">Search names and descriptions</span><input id="function-search" type="search" placeholder="Search the collection" aria-controls="function-grid" /></label>
+        <button class="catalog-reset text-link" id="catalog-reset" type="button" hidden>Clear filters</button>
       </div>
       <div class="function-grid" id="function-grid">
-        {catalog.map((f) => <a class="function-card" href={url(`functions/${f.id}/`)} data-function={f.id} data-name={f.name.toLowerCase()} data-category={['step', 'absolute_value_sum'].includes(f.id) ? 'nonsmooth' : f.id === 'ackley' ? 'multimodal nonsmooth' : ['rastrigin', 'griewank', 'hartmann3'].includes(f.id) ? 'smooth multimodal' : 'smooth'}>
-          <div class="card-visual"><img src={url(f.thumbnailUrl)} width="420" height="280" alt={`${f.name} landscape preview`} loading="lazy" /><span class="dimension-label">{f.dimension === 3 ? '3D · slice' : '2D'}</span></div>
-          <div class="card-body"><span class="card-type">{groups[f.id]}</span><h3>{f.name === 'Hartmann 3-D' ? 'Hartmann 3D' : f.name}</h3><p>{f.tagline}.</p><div class="card-footer"><span>Chapter {f.chapter}</span><span>Explore function <span class="plus-sign" aria-hidden="true">+</span></span></div></div>
+        {catalog.map((f) => <a class="function-card" href={url(`functions/${f.id}/`)} data-function={f.id} data-search={`${f.name} ${f.id} ${f.id.replaceAll('_', ' ')} ${f.tagline}`.toLowerCase()} data-categories={f.categories.join(' ')} data-chapter={f.chapter} data-dimension={f.dimension}>
+          <div class="card-visual"><img src={url(`images/${f.id}.png`)} width="420" height="280" alt={`${f.name} ${f.dimension > 2 ? 'two-coordinate slice' : 'landscape'} preview`} loading="lazy" decoding="async" /><span class="dimension-label">{f.dimension}D{f.dimension > 2 ? ' · slice' : ''}</span></div>
+          <div class="card-body"><span class="card-type">{classification(f.categories)}</span><h3>{f.name.replace(/(\d)-D\b/g, '$1D')}</h3><p>{f.tagline}.</p><div class="card-footer"><span>Chapter {f.chapter}</span><span>Explore function <span class="plus-sign" aria-hidden="true">+</span></span></div></div>
         </a>)}
       </div>
-      <p id="no-results" class="empty-state" hidden>No matching functions. Try another name or choose “All functions”.</p>
-      <p class="catalog-count" id="catalog-count" role="status" aria-live="polite">Showing all 8 functions in this first collection.</p>
+      <p id="no-results" class="empty-state" hidden>No matching functions. Try another search or clear the filters.</p>
+      <div class="catalog-actions"><p class="catalog-count" id="catalog-count" role="status" aria-live="polite">Showing all {total} functions from Chapters 5–7.</p><button class="button button-navy catalog-load-more" id="catalog-load-more" type="button" aria-controls="function-grid" hidden>Show more functions</button></div>
     </div>
   </section>
 
@@ -44,22 +62,66 @@ const example = `import numpy as np\n\ndef sphere(X):\n    return np.sum(X**2, a
 
   <section id="python" class="section python-section"><div class="container python-grid"><div><p class="eyebrow">FROM FORMULA TO CODE</p><h2>Read it.<br />Run it. Reproduce it.</h2><p>Every function page includes its NumPy implementation and a runnable example. The plot data come from the same Python definitions.</p><ul class="check-list"><li>One row per point. One value per row.</li><li>Declared bounds and reference values.</li><li>Copy the code or download the file.</li></ul><a class="button button-navy" href={url('functions/sphere/#python')}>Open the Python example</a><p class="small-note">Run the files locally with Python and NumPy.</p></div><div class="code-preview"><div class="code-heading"><span><span class="code-file-icon" aria-hidden="true">&lt;/&gt;</span> sphere.py</span><span>PYTHON / NUMPY</span></div><Code code={example} lang="python" theme="github-dark" /><div class="code-result"><span>OUTPUT</span><code>[0. 5.]</code><span>Two points. Two objective values.</span></div></div></div></section>
 
-  <section id="book" class="book-section"><div class="container book-grid"><div class="book-cover" aria-label="Book title illustration"><span class="cover-kicker">KUSUM DEEP · KANCHAN RAJWAR</span><div class="cover-title">Benchmark<br />Functions<br />for Continuous<br />Optimization</div><div class="cover-landscape" aria-hidden="true"><svg viewBox="0 0 300 120"><g fill="none" stroke="currentColor" stroke-width="1"><ellipse cx="150" cy="80" rx="138" ry="28"/><ellipse cx="150" cy="68" rx="117" ry="27"/><ellipse cx="150" cy="56" rx="93" ry="25"/><ellipse cx="150" cy="44" rx="68" ry="22"/><ellipse cx="150" cy="34" rx="42" ry="16"/><ellipse cx="150" cy="27" rx="18" ry="8"/></g></svg></div><span>Theory, Analysis and<br />Python Implementations</span></div><div class="book-copy"><p class="eyebrow">THE BOOK BEHIND THE EXPLORER</p><h2>A careful foundation<br />for benchmark practice.</h2><p><cite>Benchmark Functions for Continuous Optimization: Theory, Analysis and Python Implementations</cite> studies single-objective problems. This companion brings selected definitions and landscapes into an interactive form.</p><p class="book-authors">Kusum Deep and Kanchan Rajwar</p><div class="chapter-map"><a href="#functions"><span>Chapter 5</span>Smooth baselines, valleys and plateaus</a><a href="#functions"><span>Chapter 6</span>Multimodal and fixed-dimension functions</a><a href={url('functions/absolute_value_sum/')}><span>Chapter 7</span>Nonsmooth behaviour and special cases</a></div><details class="citation"><summary>Cite this companion</summary><p>Deep, K., and Rajwar, K. <em>Benchmark Explorer: Interactive Companion to Benchmark Functions for Continuous Optimization.</em> Companion v0.1, 2026. Based on the manuscript revision of 3 December 2026.</p><p>Include the function name, domain and companion version when reporting results.</p></details></div></div></section>
+  <section id="book" class="book-section"><div class="container book-grid"><div class="book-cover" aria-label="Book title illustration"><span class="cover-kicker">KUSUM DEEP · KANCHAN RAJWAR</span><div class="cover-title">Benchmark<br />Functions<br />for Continuous<br />Optimization</div><div class="cover-landscape" aria-hidden="true"><svg viewBox="0 0 300 120"><g fill="none" stroke="currentColor" stroke-width="1"><ellipse cx="150" cy="80" rx="138" ry="28"/><ellipse cx="150" cy="68" rx="117" ry="27"/><ellipse cx="150" cy="56" rx="93" ry="25"/><ellipse cx="150" cy="44" rx="68" ry="22"/><ellipse cx="150" cy="34" rx="42" ry="16"/><ellipse cx="150" cy="27" rx="18" ry="8"/></g></svg></div><span>Theory, Analysis and<br />Python Implementations</span></div><div class="book-copy"><p class="eyebrow">THE BOOK BEHIND THE EXPLORER</p><h2>A careful foundation<br />for benchmark practice.</h2><p><cite>Benchmark Functions for Continuous Optimization: Theory, Analysis and Python Implementations</cite> studies single-objective problems. This companion brings all {total} verified benchmark instances from Chapters 5–7 into an interactive collection. It includes smooth and nonsmooth objectives, discrete and continuous optimum sets, and explicitly labelled slices of higher-dimensional functions.</p><p class="book-authors">Kusum Deep and Kanchan Rajwar</p><div class="chapter-map"><a href="#functions"><span>Chapter 5</span>Smooth baselines, valleys and plateaus</a><a href="#functions"><span>Chapter 6</span>Multimodal and fixed-dimension functions</a><a href={url('functions/absolute_value_sum/')}><span>Chapter 7</span>Nonsmooth behaviour and special cases</a></div><details class="citation"><summary>Cite this companion</summary><p>Deep, K., and Rajwar, K. <em>Benchmark Explorer: Interactive Companion to Benchmark Functions for Continuous Optimization.</em> Companion v{release}, 2026. Based on the manuscript revision of 3 December 2026.</p><p>Include the function name, domain and companion version when reporting results.</p></details></div></div></section>
 </Layout>
 <script>
+  const controls = document.querySelector<HTMLElement>('#catalog-controls');
   const search = document.querySelector<HTMLInputElement>('#function-search');
-  const cards = [...document.querySelectorAll<HTMLElement>('[data-function]')];
-  const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-  let category = 'all';
-  function update() {
+  const category = document.querySelector<HTMLSelectElement>('#function-category');
+  const chapter = document.querySelector<HTMLSelectElement>('#function-chapter');
+  const dimension = document.querySelector<HTMLSelectElement>('#function-dimension');
+  const reset = document.querySelector<HTMLButtonElement>('#catalog-reset');
+  const more = document.querySelector<HTMLButtonElement>('#catalog-load-more');
+  const cards = [...document.querySelectorAll<HTMLAnchorElement>('[data-function]')];
+  const status = document.querySelector<HTMLElement>('#catalog-count');
+  const empty = document.querySelector<HTMLElement>('#no-results');
+  const pageSize = 12;
+  let limit = pageSize;
+
+  function matchingCards() {
     const query = search?.value.trim().toLowerCase() || '';
-    let count = 0;
-    cards.forEach((card) => { const visible = (category === 'all' || card.dataset.category?.split(' ').includes(category)) && `${card.dataset.name} ${card.dataset.function?.replaceAll('_', ' ')}`.includes(query); card.hidden = !visible; if (visible) count++; });
-    const empty = document.querySelector<HTMLElement>('#no-results');
-    if (empty) empty.hidden = count > 0;
-    const status = document.querySelector('#catalog-count');
-    if (status) status.textContent = `Showing ${count} of 8 functions.`;
+    return cards.filter((card) =>
+      (!category || category.value === 'all' || card.dataset.categories?.split(' ').includes(category.value)) &&
+      (!chapter || chapter.value === 'all' || card.dataset.chapter === chapter.value) &&
+      (!dimension || dimension.value === 'all' || card.dataset.dimension === dimension.value) &&
+      (card.dataset.search || '').includes(query)
+    );
   }
-  search?.addEventListener('input', update);
-  filters.forEach((button) => button.addEventListener('click', () => { category = button.dataset.filter || 'all'; filters.forEach((b) => b.setAttribute('aria-pressed', String(b === button))); update(); }));
+
+  function update() {
+    const matches = matchingCards();
+    const visible = new Set(matches.slice(0, limit));
+    cards.forEach((card) => { card.hidden = !visible.has(card); });
+    const filtered = Boolean(search?.value.trim()) || [category, chapter, dimension].some((select) => select && select.value !== 'all');
+    if (empty) empty.hidden = matches.length > 0;
+    if (reset) reset.hidden = !filtered;
+    if (status) status.textContent = filtered
+      ? `Showing ${visible.size} of ${matches.length} matching functions (${cards.length} total).`
+      : `Showing ${visible.size} of ${cards.length} functions.`;
+    if (more) {
+      const remaining = matches.length - visible.size;
+      more.hidden = remaining === 0;
+      const next = Math.min(pageSize, remaining);
+      more.textContent = `Show ${next} more ${next === 1 ? 'function' : 'functions'}`;
+    }
+  }
+
+  function filterChanged() { limit = pageSize; update(); }
+  search?.addEventListener('input', filterChanged);
+  [category, chapter, dimension].forEach((select) => select?.addEventListener('change', filterChanged));
+  reset?.addEventListener('click', () => {
+    if (search) search.value = '';
+    [category, chapter, dimension].forEach((select) => { if (select) select.value = 'all'; });
+    filterChanged();
+    search?.focus();
+  });
+  more?.addEventListener('click', () => {
+    const firstNewCard = matchingCards()[limit];
+    limit += pageSize;
+    update();
+    firstNewCard?.focus({ preventScroll: true });
+  });
+  // All cards stay visible when JavaScript is unavailable.
+  update();
+  if (controls) controls.hidden = false;
 </script>

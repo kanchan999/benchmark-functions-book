@@ -1,67 +1,65 @@
-BENCHMARK EXPLORER — PILOT VALIDATION
-4 December 2026 · Companion v0.1
+BENCHMARK EXPLORER — COMPLETE CATALOG VALIDATION
+4 December 2026 · Companion v0.2
 
-Delivered scope
-Homepage and eight function pages: Sphere, Rosenbrock, Rastrigin, Ackley,
-Griewank, Step, Absolute Value Sum and Hartmann 3D. Includes interactive
-plots, formulas, instance bounds, reference optima, Python code downloads,
-learning notes, saved feature records and their measurement protocols.
+Scope
+Homepage and all 68 verified benchmark instances from Chapters 5–7.
+25 Chapter 5 functions, 41 Chapter 6 functions and two Chapter 7 functions.
+62 instances have two dimensions. Six have three to six dimensions.
+Each page includes interactive plots, a formula, exact instance bounds,
+reference-optimum information, runnable Python, learning notes, saved
+feature records and their measurement protocols.
 
-Scientific checks — passed
-256,995 exported grid values checked against the canonical Python functions.
-2,080 seeded/boundary parity evaluations checked against executable downloads.
-Reference optimum values and Step boundary-side assertions passed.
-All eight standalone Python files executed successfully with NumPy.
-Independent review checked 328 formula evaluations and 24 invalid inputs.
-Source hashes and historical feature summaries/protocols match their records.
+Scientific export checks — passed
+801,554 finite grid values checked against canonical Python functions.
+Four Helical Valley axis cells are explicitly masked and never evaluated.
+17,951 random/boundary parity points, 248 recorded reference-optimum checks,
+272 invalid-input checks and all 68 standalone Python mains passed.
+96 named views and 22 Hartmann 3D slices preserve native definitions.
+Step uses exact cells; Helical Valley uses separate branch regions.
+Quartic-with-Noise plots and features use the expected objective directly.
+Its download includes random observations with an explicit generator.
+All canonical source hashes and saved feature protocols match their records.
+Missing targets and incomplete features remain unavailable.
+
+Independent Python API checks — passed
+68 imports, 2,516 deterministic batch values, 544 rejected invalid inputs,
+248 reference-optimum checks, 68 input-mutation checks and 68 empty batches.
+Quartic RNG reproducibility, state advance and canonical sampler parity.
+Helical axis rejection and cardinal-ray objective values.
 
 Build and static output — passed
-Astro source check: 13 files, zero errors, warnings or hints.
-Production static build: nine routes and one legacy Sphere redirect.
-500 local target references, including 292 fragment links, passed.
-61 CSS asset references and nine module imports/preloads passed.
-Eight Python downloads and eight feature records passed consistency checks.
-13 plot views and 22 Hartmann slices passed structural checks.
-Root hosting and /benchmark-functions-book/ project-path builds passed.
-Ten isolated negative tests confirmed that invalid builds are rejected.
+Astro source check: zero errors, warnings or hints.
+Production build: 69 routes and one legacy Sphere redirect.
+2,063 local links, 827 fragment links, 61 CSS references and nine module
+imports/preloads. All 68 editorial entries and 136 formula/domain strings.
+68 Python downloads, 68 feature records and eight preserved incomplete fields.
+18 isolated negative checks reject corrupted scientific and routing data.
+Production prefix: /benchmark-functions-book/.
 
 Chrome interaction checks — passed
-All eight function plots loaded with no captured browser errors.
-Homepage presets, catalog filters and text search worked.
-3D rotation and coordinate hover were observed on Rastrigin.
-Surface/contour switching and plot reset worked.
-Rosenbrock local/full-domain selection updated both coordinate ranges.
-Keyboard grid inspection updated the selected objective value.
-Hartmann's fixed-coordinate slider changed the displayed slice and marker note.
-Step displayed 9x9 local cells and 201x201 full-domain cells without smoothing.
-Copy-code text matched the displayed Python source.
-A Python download completed in Chrome.
-Mobile 390px and tablet 768px layouts passed overflow checks.
-The homepage also passed a 320px width check.
+All 68 function plots loaded. No captured browser errors.
+Homepage search, combined chapter/dimension filters, empty results, reset
+and load-more controls worked. All 68 links remain available without JS.
+Hartmann 6D reference/centre slices changed fixed coordinates and markers.
+Surface/contour switching worked. Helical's inspector reported the excluded
+axis as unavailable. Its branch cut remained separated in contour view.
+Mobile 390px and 320px page-width checks passed. Long formulas scroll within
+their panels. Higher-dimensional plots declare every fixed coordinate.
 
 Limits
-The finite plot mesh can miss narrow structure. Reference optima are metadata,
-not proofs derived from the grid. Hartmann's coordinates/value are numerical.
-Saved feature measurements are not recomputed for viewer windows or slices.
-Python executes locally after download; in-browser Python execution is outside
-this pilot. The GitHub Actions workflow completed successfully and the site
-is publicly available at the address below.
+Finite meshes may miss narrow or rapidly oscillating structure. Reference
+optima are metadata, not proofs from the plot. Higher-dimensional views are
+slices. Saved feature measurements do not change with display settings.
+Python runs locally after download. Later-chapter benchmark suites and
+transformations are not represented as additional catalog instances.
 
-Recheck from the website folder
+Recheck from the website repository
 pnpm run check
-pnpm run build
-pnpm run verify
+BASE_PATH=/benchmark-functions-book/ SITE_URL=https://kanchan999.github.io pnpm run build
+BASE_PATH=/benchmark-functions-book/ SITE_URL=https://kanchan999.github.io pnpm run verify
 
-Regenerate scientific exports from the parent book workspace
-python3 website/scripts/export-data.py
+Regenerate scientific exports
+python3 scripts/export-data.py --book-root /path/to/book
 
-Publication — verified 4 December 2026
-Live site: https://kanchan999.github.io/benchmark-functions-book/
+Website: https://kanchan999.github.io/benchmark-functions-book/
 Repository: https://github.com/kanchan999/benchmark-functions-book
-Deployed source commit: 14a8948a75de9bec9439cbe3c0dcd633d6a947be
-Successful workflow: https://github.com/kanchan999/benchmark-functions-book/actions/runs/47185596356
-All 34 public URLs checked returned HTTP 200: nine pages, the old Sphere URL,
-eight Python files, eight plot datasets and eight feature records. Download
-contents match the verified source byte for byte. Live Chrome checks confirmed
-the interactive hero, contour switching, Hartmann slice control and legacy
-Sphere redirect. No browser errors were captured in these checks.

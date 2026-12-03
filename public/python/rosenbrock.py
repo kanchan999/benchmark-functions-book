@@ -21,10 +21,10 @@ DIMENSION = 2
 BOUNDS = np.array([(-30, 30), (-30, 30)], dtype=float)
 OPTIMA = [[1, 1]]
 OPTIMUM_VALUE = 0
+PLOT_TARGET = 'objective'
 
 
-def evaluate(X):
-    """Evaluate the verified instance; reject invalid or out-of-box points."""
+def _validated_points(X):
     X = np.asarray(X, dtype=float)
     if X.ndim != 2 or X.shape[1] != DIMENSION:
         raise ValueError(f"Expected shape (N, {DIMENSION})")
@@ -32,13 +32,19 @@ def evaluate(X):
         raise ValueError("Coordinates must be finite")
     if np.any(X < BOUNDS[:, 0]) or np.any(X > BOUNDS[:, 1]):
         raise ValueError("Coordinates must lie within BOUNDS")
-    return rosenbrock(X)
+    return X
+
+
+def evaluate(X):
+    """Evaluate the fixed instance (the expectation for a noisy objective)."""
+    return rosenbrock(_validated_points(X))
+
 
 
 if __name__ == "__main__":
-    center = BOUNDS.mean(axis=1)
+    center = np.array(None, dtype=float) if False else BOUNDS.mean(axis=1)
     points = [center]
     if OPTIMA is not None:
-        points.extend(OPTIMA)
+        points.extend(OPTIMA[:3])
     for point, value in zip(points, evaluate(points)):
         print(f"x={np.asarray(point)}  f(x)={value:.15g}")
