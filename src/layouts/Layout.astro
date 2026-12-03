@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+import 'katex/dist/katex.min.css';
+import Brand from '../components/Brand.astro';
+import { url } from '../lib/paths';
+interface Props { title?: string; description?: string; home?: boolean; }
+const { title = 'Benchmark Explorer', description = 'An interactive companion to Benchmark Functions for Continuous Optimization. Explore eight landscapes and their Python implementations.', home = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#102b3a" />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <title>{title === 'Benchmark Explorer' ? title + ' · An interactive book companion' : title + ' · Benchmark Explorer'}</title>
+  </head>
+  <body class:list={[{ 'home-page': home }]}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={url()} aria-label="Benchmark Explorer home"><Brand /><span>Benchmark<span class="brand-light">Explorer</span></span></a>
+        <nav aria-label="Main navigation">
+          <a href={url('#functions')}>Functions</a>
+          <a href={url('#python')}>Python</a>
+          <a href={url('#book')}>The book</a>
+        </nav>
+        <a class="header-edition" href="https://github.com/kanchan999/benchmark-functions-book" target="_blank" rel="noreferrer">GitHub repository</a>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <a class="brand" href={url()}><Brand /><span>Benchmark<span class="brand-light">Explorer</span></span></a>
+        <p>A companion by Kusum Deep and Kanchan Rajwar.<br />Built for students and researchers.</p>
+        <a class="text-link" href={url('#functions')}>Explore the collection</a>
+      </div>
+      <div class="container footer-bottom"><span>Companion v0.1 · Book revision: 3 December 2026</span><span>Definitions. Landscapes. Reproducible code.</span></div>
+    </footer>
+  </body>
+</html>

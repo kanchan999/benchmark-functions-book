@@ -1,0 +1,65 @@
+---
+import { Code } from 'astro:components';
+import Layout from '../layouts/Layout.astro';
+import HeroExplorer from '../components/HeroExplorer';
+import { catalog } from '../lib/catalog';
+import { base, url } from '../lib/paths';
+const groups: Record<string,string> = { sphere: 'Smooth baseline', rosenbrock: 'Curved valley', rastrigin: 'Multimodal', ackley: 'Multimodal', griewank: 'Multimodal', step: 'Discontinuous', absolute_value_sum: 'Nonsmooth', hartmann3: '3D slice' };
+const example = `import numpy as np\n\ndef sphere(X):\n    return np.sum(X**2, axis=1)\n\npoints = np.array([[0., 0.], [1., 2.]])\nprint(sphere(points))\n# [0. 5.]`;
+---
+<Layout home>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">THE INTERACTIVE BOOK COMPANION</p>
+        <h1>Explore the <br />landscapes behind<br /><em>optimization.</em></h1>
+        <p class="hero-description">See how benchmark functions behave. <br />Explore their structure. Work with the Python code.</p>
+        <div class="hero-actions"><a class="button button-teal" href="#functions">Explore functions</a><a class="button button-outline" href="#python">View Python examples</a></div>
+        <div class="hero-author"><span class="fine-rule"></span><p>Based on the book by<br /><strong>Kusum Deep &amp; Kanchan Rajwar</strong></p></div>
+      </div>
+      <HeroExplorer base={base} client:load />
+    </div>
+    <div class="container hero-bottom"><span>8 interactive functions</span><span>Exact definitions</span><span>NumPy implementations</span><span>For learning and research</span></div>
+  </section>
+
+  <section id="functions" class="section catalog-section">
+    <div class="container">
+      <div class="section-heading"><div><p class="eyebrow">THE FUNCTION COLLECTION</p><h2>Different landscapes.<br />Different challenges.</h2></div><p>Start with a familiar surface. Then explore valleys,<br class="desktop-break" /> local minima, plateaus and sharp corners.</p></div>
+      <div class="catalog-controls">
+        <div class="filter-tabs" role="group" aria-label="Filter functions"><button data-filter="all" aria-pressed="true">All functions</button><button data-filter="smooth" aria-pressed="false">Smooth</button><button data-filter="multimodal" aria-pressed="false">Multimodal</button><button data-filter="nonsmooth" aria-pressed="false">Nonsmooth &amp; steps</button></div>
+        <label class="search-field"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.6"/></svg><span class="sr-only">Search functions</span><input id="function-search" type="search" placeholder="Search functions" /></label>
+      </div>
+      <div class="function-grid" id="function-grid">
+        {catalog.map((f) => <a class="function-card" href={url(`functions/${f.id}/`)} data-function={f.id} data-name={f.name.toLowerCase()} data-category={['step', 'absolute_value_sum'].includes(f.id) ? 'nonsmooth' : f.id === 'ackley' ? 'multimodal nonsmooth' : ['rastrigin', 'griewank', 'hartmann3'].includes(f.id) ? 'smooth multimodal' : 'smooth'}>
+          <div class="card-visual"><img src={url(f.thumbnailUrl)} width="420" height="280" alt={`${f.name} landscape preview`} loading="lazy" /><span class="dimension-label">{f.dimension === 3 ? '3D · slice' : '2D'}</span></div>
+          <div class="card-body"><span class="card-type">{groups[f.id]}</span><h3>{f.name === 'Hartmann 3-D' ? 'Hartmann 3D' : f.name}</h3><p>{f.tagline}.</p><div class="card-footer"><span>Chapter {f.chapter}</span><span>Explore function <span class="plus-sign" aria-hidden="true">+</span></span></div></div>
+        </a>)}
+      </div>
+      <p id="no-results" class="empty-state" hidden>No matching functions. Try another name or choose “All functions”.</p>
+      <p class="catalog-count" id="catalog-count" role="status" aria-live="polite">Showing all 8 functions in this first collection.</p>
+    </div>
+  </section>
+
+  <section class="learning-strip"><div class="container learning-grid"><div><p class="eyebrow">ONE COLLECTION. TWO WAYS IN.</p><h2>From intuition <br />to reproducible work.</h2></div><div class="learning-path"><span class="path-label">FOR STUDENTS</span><h3>See the idea.</h3><p>Rotate a surface. Read its formula. Try a short exercise. Begin with Sphere, then compare it with Rosenbrock.</p><a class="text-link" href={url('functions/sphere/')}>Start with Sphere</a></div><div class="learning-path"><span class="path-label">FOR RESEARCHERS</span><h3>Inspect the definition.</h3><p>Check bounds, variants and reference optima. Download the source and measured data with their original settings.</p><a class="text-link" href={url('functions/rastrigin/#research')}>Inspect a function record</a></div></div></section>
+
+  <section id="python" class="section python-section"><div class="container python-grid"><div><p class="eyebrow">FROM FORMULA TO CODE</p><h2>Read it.<br />Run it. Reproduce it.</h2><p>Every function page includes its NumPy implementation and a runnable example. The plot data come from the same Python definitions.</p><ul class="check-list"><li>One row per point. One value per row.</li><li>Declared bounds and reference values.</li><li>Copy the code or download the file.</li></ul><a class="button button-navy" href={url('functions/sphere/#python')}>Open the Python example</a><p class="small-note">Run the files locally with Python and NumPy.</p></div><div class="code-preview"><div class="code-heading"><span><span class="code-file-icon" aria-hidden="true">&lt;/&gt;</span> sphere.py</span><span>PYTHON / NUMPY</span></div><Code code={example} lang="python" theme="github-dark" /><div class="code-result"><span>OUTPUT</span><code>[0. 5.]</code><span>Two points. Two objective values.</span></div></div></div></section>
+
+  <section id="book" class="book-section"><div class="container book-grid"><div class="book-cover" aria-label="Book title illustration"><span class="cover-kicker">KUSUM DEEP · KANCHAN RAJWAR</span><div class="cover-title">Benchmark<br />Functions<br />for Continuous<br />Optimization</div><div class="cover-landscape" aria-hidden="true"><svg viewBox="0 0 300 120"><g fill="none" stroke="currentColor" stroke-width="1"><ellipse cx="150" cy="80" rx="138" ry="28"/><ellipse cx="150" cy="68" rx="117" ry="27"/><ellipse cx="150" cy="56" rx="93" ry="25"/><ellipse cx="150" cy="44" rx="68" ry="22"/><ellipse cx="150" cy="34" rx="42" ry="16"/><ellipse cx="150" cy="27" rx="18" ry="8"/></g></svg></div><span>Theory, Analysis and<br />Python Implementations</span></div><div class="book-copy"><p class="eyebrow">THE BOOK BEHIND THE EXPLORER</p><h2>A careful foundation<br />for benchmark practice.</h2><p><cite>Benchmark Functions for Continuous Optimization: Theory, Analysis and Python Implementations</cite> studies single-objective problems. This companion brings selected definitions and landscapes into an interactive form.</p><p class="book-authors">Kusum Deep and Kanchan Rajwar</p><div class="chapter-map"><a href="#functions"><span>Chapter 5</span>Smooth baselines, valleys and plateaus</a><a href="#functions"><span>Chapter 6</span>Multimodal and fixed-dimension functions</a><a href={url('functions/absolute_value_sum/')}><span>Chapter 7</span>Nonsmooth behaviour and special cases</a></div><details class="citation"><summary>Cite this companion</summary><p>Deep, K., and Rajwar, K. <em>Benchmark Explorer: Interactive Companion to Benchmark Functions for Continuous Optimization.</em> Companion v0.1, 2026. Based on the manuscript revision of 3 December 2026.</p><p>Include the function name, domain and companion version when reporting results.</p></details></div></div></section>
+</Layout>
+<script>
+  const search = document.querySelector<HTMLInputElement>('#function-search');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-function]')];
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  let category = 'all';
+  function update() {
+    const query = search?.value.trim().toLowerCase() || '';
+    let count = 0;
+    cards.forEach((card) => { const visible = (category === 'all' || card.dataset.category?.split(' ').includes(category)) && `${card.dataset.name} ${card.dataset.function?.replaceAll('_', ' ')}`.includes(query); card.hidden = !visible; if (visible) count++; });
+    const empty = document.querySelector<HTMLElement>('#no-results');
+    if (empty) empty.hidden = count > 0;
+    const status = document.querySelector('#catalog-count');
+    if (status) status.textContent = `Showing ${count} of 8 functions.`;
+  }
+  search?.addEventListener('input', update);
+  filters.forEach((button) => button.addEventListener('click', () => { category = button.dataset.filter || 'all'; filters.forEach((b) => b.setAttribute('aria-pressed', String(b === button))); update(); }));
+</script>

@@ -1,0 +1,43 @@
+"""Ackley: the book's verified 2-D instance.
+
+Requires NumPy only. Evaluate physical coordinates with evaluate(X), where
+X has shape (number_of_points, 2). Returns one objective value per row.
+Bounds and optimum metadata apply to this instance only.
+
+Canonical source: verification/benchmarks_ch6.py
+Canonical source SHA256: bbe3893c8cdfc7403ab9833673637f9e4345a937e56950668f829566e85caa9b
+The evaluator and its helper definitions below are copied verbatim.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+def ackley(X):
+    return -20*np.exp(-.2*np.sqrt(np.mean(X**2, axis=1))) - np.exp(np.mean(np.cos(2*np.pi*X), axis=1)) + 20 + np.e
+
+
+DIMENSION = 2
+BOUNDS = np.array([(-32.768, 32.768), (-32.768, 32.768)], dtype=float)
+OPTIMA = [[0, 0]]
+OPTIMUM_VALUE = 0
+
+
+def evaluate(X):
+    """Evaluate the verified instance; reject invalid or out-of-box points."""
+    X = np.asarray(X, dtype=float)
+    if X.ndim != 2 or X.shape[1] != DIMENSION:
+        raise ValueError(f"Expected shape (N, {DIMENSION})")
+    if not np.all(np.isfinite(X)):
+        raise ValueError("Coordinates must be finite")
+    if np.any(X < BOUNDS[:, 0]) or np.any(X > BOUNDS[:, 1]):
+        raise ValueError("Coordinates must lie within BOUNDS")
+    return ackley(X)
+
+
+if __name__ == "__main__":
+    center = BOUNDS.mean(axis=1)
+    points = [center]
+    if OPTIMA is not None:
+        points.extend(OPTIMA)
+    for point, value in zip(points, evaluate(points)):
+        print(f"x={np.asarray(point)}  f(x)={value:.15g}")

@@ -1,0 +1,4 @@
+public/images/*.svg linguist-generated=true -whitespace
+public/data/*.json linguist-generated=true
+src/data/generated.json linguist-generated=true
+public/python/*.py linguist-generated=true

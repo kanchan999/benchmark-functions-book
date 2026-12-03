@@ -1,0 +1,7 @@
+---
+import katex from 'katex';
+interface Props { value: string; display?: boolean; }
+const { value, display = true } = Astro.props;
+const html = katex.renderToString(value, { displayMode: display, throwOnError: true, output: 'htmlAndMathml' });
+---
+<div class:list={['math', { inline: !display }]} set:html={html} />

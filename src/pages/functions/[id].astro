@@ -1,0 +1,44 @@
+---
+import { Code } from 'astro:components';
+import Layout from '../../layouts/Layout.astro';
+import MathBlock from '../../components/Math.astro';
+import Landscape from '../../components/Landscape';
+import { catalog } from '../../lib/catalog';
+import { base, url } from '../../lib/paths';
+export function getStaticPaths() { return catalog.map((f, i) => ({ params: { id: f.id }, props: { f, next: catalog[(i + 1) % catalog.length] } })); }
+const { f, next } = Astro.props;
+const lower = f.bounds[0][0];
+const upper = f.bounds[0][1];
+const featureRows = [ ['audit.quad_full.adj_r2', 'Full quadratic adjusted R²'], ['fdc', 'Fitness–distance correlation'], ['ela_distr.skewness', 'Objective skewness'] ];
+const summaries = f.featureSummary as Record<string, { mean: number | null; sd: number | null; valid_replicates: number }>;
+const number = (n: number | null) => n === null || !Number.isFinite(n) ? 'Unavailable' : n.toFixed(5);
+---
+<Layout title={f.name} description={f.description}>
+  <div class="function-top"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href={url()}>Home</a><span>/</span><a href={url('#functions')}>Functions</a><span>/</span><span aria-current="page">{f.name}</span></nav><div class="function-title-row"><div><p class="eyebrow">CHAPTER {f.chapter} · SECTION {f.section}</p><h1>{f.name === 'Hartmann 3-D' ? 'Hartmann 3D' : f.name}</h1><p class="function-tagline">{f.tagline}.</p></div><div class="function-id"><span>FUNCTION INSTANCE</span><strong>{f.dimension} dimensions</strong><span>{f.id === 'hartmann3' ? 'Explore a 2D slice' : 'Interactive surface & data'}</span></div></div><div class="property-list">{f.properties.map((p) => <span>{p}</span>)}</div></div></div>
+  <div class="container function-body">
+    <aside class="page-sidebar"><nav aria-label="On this page"><span class="sidebar-label">ON THIS PAGE</span><a href="#overview">Definition</a><a href="#landscape">Landscape</a><a href="#python">Python code</a><a href="#learn">Learning notes</a><a href="#research">Research details</a></nav><div class="sidebar-note">Part of the<br /><strong>eight-function collection.</strong><a href={url('#functions')}>View all functions</a></div></aside>
+    <div class="function-content">
+      <section id="overview" class="definition-section"><div class="section-line"><h2>The definition</h2><span>Unshifted reference form</span></div><p>{f.description}</p><div class:list={['formula-panel', { 'long-formula': f.id === 'hartmann3' }]}><span class="panel-label">OBJECTIVE FUNCTION</span><MathBlock value={f.formula} /></div><div class="definition-facts"><div><span class="panel-label">BOOK INSTANCE DOMAIN</span><strong>[{lower}, {upper}]<sup>{f.dimension}</sup></strong><p>{f.dimension === 3 ? 'The plot varies x₁ and x₂. It holds x₃ fixed.' : 'The plot varies both coordinates.'}</p></div><div><span class="panel-label">REFERENCE MINIMUM</span><p>{f.optimumText}</p></div></div><details class="general-definition"><summary>General dimension and domain</summary><MathBlock value={f.domainLatex} /><p>The interactive plot and saved measurements use the {f.dimension}-dimensional instance stated above.</p></details></section>
+
+      <section id="landscape" class="function-section"><div class="section-line"><h2>Explore the landscape</h2><span>{f.id === 'step' ? 'Exact cell boundaries' : 'Python-evaluated grid'}</span></div><div class="explorer-panel"><Landscape id={f.id} name={f.name} base={base} client:visible /></div><noscript><p>JavaScript is needed for the interactive plot. This image shows the default view.</p><img src={url(f.thumbnailUrl)} alt={`${f.name} default landscape`} /><a href={url(f.dataUrl)} download>Download plot data</a></noscript><div class="insight-callout"><span class="insight-mark" aria-hidden="true">i</span><div><h3>{f.insightTitle}</h3><p>{f.insight}</p></div></div></section>
+
+      <section id="python" class="function-section"><div class="section-line"><h2>The Python implementation</h2><a class="text-link" href={url(`python/${f.pythonFilename}`)} download>Download .py</a></div><p>Each row of <code>X</code> is one point. The output contains one value per row. Install NumPy, then run the downloaded file.</p><div class="source-code"><div class="code-heading"><span>{f.pythonFilename}</span><button class="copy-code" type="button" data-copy="python-source">Copy code</button></div><div id="python-source"><Code code={f.pythonSource} lang="python" theme="github-dark" /></div><span class="copy-status sr-only" role="status" aria-live="polite"></span></div><p class="small-note">This is the implementation used to generate the plot. The example at the end can be run locally.</p></section>
+
+      <section id="learn" class="function-section"><div class="section-line"><h2>Take the next step</h2><span>A short exercise</span></div><div class="exercise-panel"><span class="exercise-label">TRY IT YOURSELF</span><p>{f.exercise}</p></div><details class="technical-details"><summary>Technical notes</summary><p>{f.technicalNote}</p></details></section>
+
+      <section id="research" class="function-section research-section"><div class="section-line"><h2>Research details</h2><a class="text-link" href={url(`data/${f.id}-features.json`)} download>Download feature record</a></div><p>These saved measurements use the full {f.dimension}-dimensional book domain. A display window or slice does not change them.</p><div class="table-scroll"><table class="feature-table"><caption>Selected features · mean ± sample standard deviation</caption><thead><tr><th scope="col">Feature</th><th scope="col">Mean</th><th scope="col">Standard deviation</th></tr></thead><tbody>{featureRows.map(([key, label]) => <tr><th scope="row">{label}</th><td>{number(summaries[key]?.mean ?? null)}</td><td>{number(summaries[key]?.sd ?? null)}</td></tr>)}</tbody></table></div><details class="technical-details"><summary>Measurement protocol and source</summary><p>20 independent scrambled Sobol designs. Seeds 0–19. Each design uses 1,024 points. ELA coordinates are normalized to [−1, 1]<sup>{f.dimension}</sup>. Objective values are unchanged.</p><p>Fitness–distance correlation uses raw-domain Euclidean distance to the stated reference optimum set. Standard deviations use 19 degrees of freedom. Missing results remain unavailable.</p><p>Python {f.featureProtocol.python}. NumPy {f.featureProtocol.packages.numpy}. The downloadable feature record includes package versions, source hashes and diagnostics.</p><dl class="provenance"><dt>Definition source</dt><dd><code>{f.sourceFile}</code></dd><dt>Source SHA-256</dt><dd><code>{f.sourceHash}</code></dd><dt>Book reference</dt><dd>Chapter {f.chapter}, Section {f.section}. Revision: 3 December 2026.</dd></dl>{f.references.length > 0 && <><h3>Further reading</h3><ul>{f.references.map((r) => <li><a class="text-link" href={r.url} target="_blank" rel="noreferrer">{r.label}</a></li>)}</ul></>}</details></section>
+      <a class="next-function" href={url(`functions/${next.id}/`)}><span><span class="eyebrow">EXPLORE ANOTHER LANDSCAPE</span><strong>{next.name}</strong></span><span>{next.tagline} <span class="plus-sign" aria-hidden="true">+</span></span></a>
+    </div>
+  </div>
+</Layout>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const source = document.getElementById(button.dataset.copy || '')?.querySelector('code')?.textContent;
+      const status = button.closest('.source-code')?.querySelector('.copy-status');
+      if (!source) return;
+      try { await navigator.clipboard.writeText(source); button.textContent = 'Copied'; if (status) status.textContent = 'Python code copied to clipboard.'; }
+      catch { button.textContent = 'Select code to copy'; if (status) status.textContent = 'Clipboard unavailable. Select the code or download the Python file.'; }
+    });
+  });
+</script>

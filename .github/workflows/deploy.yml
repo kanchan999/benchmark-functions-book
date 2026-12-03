@@ -1,0 +1,97 @@
+name: Deploy companion to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - README.md
+      - VALIDATION.txt
+      - 'Start Preview.command'
+      - 'legacy/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out the standalone website repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Set up the pinned pnpm version
+        uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Set the public site location
+        env:
+          CUSTOM_BASE_PATH: ${{ vars.BASE_PATH }}
+          CUSTOM_SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
+          const [owner, repo] = process.env.GITHUB_REPOSITORY.split('/');
+          const ownerSite = repo.toLowerCase() === `${owner.toLowerCase()}.github.io`;
+          const base = process.env.CUSTOM_BASE_PATH || (ownerSite ? '/' : `/${repo}/`);
+          const site = process.env.CUSTOM_SITE_URL || `https://${owner}.github.io`;
+          if (!base.startsWith('/') || !base.endsWith('/') || /[\r\n?#]/.test(base)) {
+            throw new Error('BASE_PATH must begin/end with / and contain no query or fragment.');
+          }
+          const parsed = new URL(site);
+          if (!['https:', 'http:'].includes(parsed.protocol) || /[\r\n]/.test(site)) {
+            throw new Error('SITE_URL must be an HTTP(S) URL.');
+          }
+          if (parsed.pathname !== '/' || parsed.search || parsed.hash) {
+            throw new Error('SITE_URL must be an origin; put the path in BASE_PATH.');
+          }
+          appendFileSync(process.env.GITHUB_ENV, `BASE_PATH=${base}\nSITE_URL=${parsed.origin}\n`);
+          NODE
+
+      - name: Install exact dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check source types
+        run: pnpm run check
+
+      - name: Build the static site
+        run: pnpm run build
+
+      - name: Verify the generated site
+        run: pnpm run verify
+
+      - name: Upload the static Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the verified artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

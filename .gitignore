@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-*/
+.astro/
+.pnpm-store/
+.cache/
+coverage/
+playwright-report/
+test-results/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]

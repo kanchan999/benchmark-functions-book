@@ -1,0 +1,56 @@
+BENCHMARK EXPLORER — PILOT VALIDATION
+4 December 2026 · Companion v0.1
+
+Delivered scope
+Homepage and eight function pages: Sphere, Rosenbrock, Rastrigin, Ackley,
+Griewank, Step, Absolute Value Sum and Hartmann 3D. Includes interactive
+plots, formulas, instance bounds, reference optima, Python code downloads,
+learning notes, saved feature records and their measurement protocols.
+
+Scientific checks — passed
+256,995 exported grid values checked against the canonical Python functions.
+2,080 seeded/boundary parity evaluations checked against executable downloads.
+Reference optimum values and Step boundary-side assertions passed.
+All eight standalone Python files executed successfully with NumPy.
+Independent review checked 328 formula evaluations and 24 invalid inputs.
+Source hashes and historical feature summaries/protocols match their records.
+
+Build and static output — passed
+Astro source check: 13 files, zero errors, warnings or hints.
+Production static build: nine routes.
+499 local target references, including 292 fragment links, passed.
+61 CSS asset references and nine module imports/preloads passed.
+Eight Python downloads and eight feature records passed consistency checks.
+13 plot views and 22 Hartmann slices passed structural checks.
+Root hosting and /benchmark-functions-book/ project-path builds passed.
+Ten isolated negative tests confirmed that invalid builds are rejected.
+
+Chrome interaction checks — passed
+All eight function plots loaded with no captured browser errors.
+Homepage presets, catalog filters and text search worked.
+3D rotation and coordinate hover were observed on Rastrigin.
+Surface/contour switching and plot reset worked.
+Rosenbrock local/full-domain selection updated both coordinate ranges.
+Keyboard grid inspection updated the selected objective value.
+Hartmann's fixed-coordinate slider changed the displayed slice and marker note.
+Step displayed 9x9 local cells and 201x201 full-domain cells without smoothing.
+Copy-code text matched the displayed Python source.
+A Python download completed in Chrome.
+Mobile 390px and tablet 768px layouts passed overflow checks.
+The homepage also passed a 320px width check.
+
+Limits
+The finite plot mesh can miss narrow structure. Reference optima are metadata,
+not proofs derived from the grid. Hartmann's coordinates/value are numerical.
+Saved feature measurements are not recomputed for viewer windows or slices.
+Python executes locally after download; in-browser Python execution is outside
+this pilot. Public GitHub deployment has not been performed. The included
+GitHub Actions workflow still needs to run in the intended repository.
+
+Recheck from the website folder
+pnpm run check
+pnpm run build
+pnpm run verify
+
+Regenerate scientific exports from the parent book workspace
+python3 website/scripts/export-data.py
